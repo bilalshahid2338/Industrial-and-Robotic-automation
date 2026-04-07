@@ -1,0 +1,346 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Colors
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+
+% Boxes
+\newtcolorbox{taskbox}[1]{colback=iubgold!10, colframe=iubgold, boxrule=1.5pt, arc=4pt, title={\textbf{#1}}, fonttitle=\bfseries\color{black}, coltitle=black, colbacktitle=iubgold!30, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{answerspace}{colback=white, colframe=gray!40, boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=10pt, bottom=10pt}
+
+\newtcolorbox{hintbox}{colback=mechateal!8, colframe=mechateal, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{iubblue}{\textbf{Industrial \& Robotic Automation}}}
+\rhead{\textcolor{iubblue}{Worksheet 03: Detectors \& Other Sensors}}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{\textcolor{iubblue}{Worksheet 03: Detectors, Switches \& Other Sensors}}}\\[5pt]
+{\large Industrial and Robotic Automation --- BS Robotic Engineering}\\[3pt]
+{\large Dr.\ Muhammad Bilal Shahid --- The Islamia University of Bahawalpur}\\[8pt]
+\textbf{Student 1 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Student 2 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Date:} \rule{3cm}{0.5pt} \hspace{1cm} \textbf{Group:} \rule{3cm}{0.5pt}
+\end{center}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 1: Match the Sensor to Its Sensing Principle (5 minutes)}
+
+Draw lines to connect each sensor on the left to its correct working principle on the right. Each sensor matches ONE principle.
+
+\vspace{10pt}
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{5cm} p{0.5cm} p{7cm}}
+\textbf{Sensor} & & \textbf{Working Principle} \\[8pt]
+(a) Inductive Proximity & & (i) Light source and detector; object blocks or reflects beam \\[8pt]
+(b) Capacitive Proximity & & (ii) Small lever/roller physically pushed by an object \\[8pt]
+(c) Photoelectric Sensor & & (iii) Oscillating EM field disturbed by metal (eddy currents) \\[8pt]
+(d) Limit Switch & & (iv) Disc with slots; light pulses counted as disc rotates \\[8pt]
+(e) Rotary Encoder & & (v) Metal oxide changes resistance when gas is present \\[8pt]
+(f) MQ Gas Sensor & & (vi) Electric field changes when any object comes close \\[8pt]
+(g) Load Cell & & (vii) Strain gauge resistance changes when force applied \\[8pt]
+(h) Vibration Sensor & & (viii) Piezoelectric crystal generates voltage from shaking \\
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\textbf{Your answers:} (a) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (b) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (c) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (d) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (e) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (f) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (g) $\rightarrow$ \rule{0.6cm}{0.5pt} \hspace{0.15cm} (h) $\rightarrow$ \rule{0.6cm}{0.5pt}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 2: Proximity Sensor Comparison Table (10 minutes)}
+
+Complete the missing cells in the table. Use your pre-reading handout if needed.
+
+\vspace{8pt}
+\begin{center}
+\small
+\begin{tabular}{|p{2.8cm}|p{2.5cm}|p{2cm}|p{2cm}|p{2.5cm}|}
+    \hline
+    \textbf{Sensor Type} & \textbf{What It Detects} & \textbf{Range} & \textbf{Output} & \textbf{Best Application} \\
+    \hline
+    Inductive & \rule{2.2cm}{0.5pt} & 1--30 mm & NPN/PNP & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Capacitive & Any material & \rule{1.8cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Photoelectric (Through-Beam) & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & Digital & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Photoelectric (Diffuse) & Any object & 1--2 m & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Limit Switch & \rule{2.2cm}{0.5pt} & 0 mm (touch) & NO / NC & \rule{2.2cm}{0.5pt} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 3: Numerical Problems --- Work in Pairs! (20 minutes)}
+
+Solve the following problems. Show your working clearly.
+
+\end{taskbox}
+
+\vspace{5pt}
+\textbf{Problem 1 (Easy --- Rotary Encoder):} A rotary encoder with \textbf{PPR = 500} (500 Pulses Per Revolution) is attached to a motor shaft. An ESP32 counts \textbf{15{,}000 pulses} in \textbf{2 seconds}.
+
+\begin{enumerate}[label=(\alph*)]
+    \item How many complete revolutions did the shaft make in 2 seconds?
+    \item Calculate the RPM (Revolutions Per Minute) of the motor.\\
+    \textit{Formula:} RPM $= \frac{\text{Revolutions}}{\text{Time in minutes}}$
+    \item If this motor drives a conveyor wheel of diameter 20 cm, what is the linear speed of the conveyor belt in m/s?\\
+    \textit{Hint:} Distance per revolution $= \pi \times d$. Then speed $= \text{distance per revolution} \times \text{revolutions per second}$.
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} Revolutions = Pulses / PPR = 15000 / 500. Time = 2 s = 2/60 min. For (c), $d = 0.2$ m.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 2 (Medium --- Load Cell):} A load cell weighbridge at a flour mill has the following specifications: maximum capacity = 50{,}000 kg (50 tonnes), excitation voltage = 10 V, sensitivity = 2 mV/V.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the full-scale output voltage of the load cell.\\
+    \textit{Formula:} $V_{out} = V_{excitation} \times \text{Sensitivity}$
+    \item A truck drives onto the weighbridge. The load cell output reads 12 mV. What is the weight on the weighbridge?\\
+    \textit{Hint:} Set up a proportion: $\frac{12 \text{ mV}}{V_{fullscale}} = \frac{\text{Weight}}{50{,}000 \text{ kg}}$
+    \item If the empty truck weighs 8{,}000 kg, how much wheat is the truck carrying?
+    \item The HX711 amplifier module has a gain of 128. What voltage does the ESP32 actually see at full scale?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $V_{fullscale} = 10 \times 0.002 = ?$ mV. For (d), amplified voltage $= V_{out} \times \text{Gain}$.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 3 (Medium --- Gas Sensor):} An MQ-2 gas sensor is connected to an ESP32 using a voltage divider circuit. The circuit uses: supply $V_{cc} = 5$ V, load resistor $R_L = 10$ k$\Omega$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item In clean air, the sensor resistance is $R_S = 40$ k$\Omega$. Calculate $V_{out}$.\\
+    \textit{Formula:} $V_{out} = V_{cc} \times \frac{R_L}{R_S + R_L}$
+    \item When LPG gas is detected, $R_S$ drops to $5$ k$\Omega$. Calculate the new $V_{out}$.
+    \item The ESP32 ADC has 12-bit resolution (0--4095) for 0--3.3V input. What ADC reading would correspond to each $V_{out}$?\\
+    \textit{Formula:} ADC value $= \frac{V_{out}}{3.3} \times 4095$ (Note: $V_{out}$ must be $\leq 3.3$V for the ESP32!)
+    \item Is there a problem with directly connecting the MQ-2 to an ESP32 ADC pin? What could go wrong? \textit{(Think about the maximum safe voltage for ESP32.)}
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} ESP32 ADC pins accept maximum 3.3V. If $V_{out} > 3.3$V, you need a voltage divider to step it down, or you could damage the microcontroller!
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 4 (Challenge --- Inductive Proximity):} An inductive proximity sensor has a rated sensing distance of \textbf{10 mm} for a standard mild steel target. The manufacturer provides the following correction factors for other metals:
+
+\begin{center}
+\begin{tabular}{|l|c|}
+    \hline
+    \textbf{Metal} & \textbf{Correction Factor} \\
+    \hline
+    Mild Steel (Fe) & 1.0 \\
+    \hline
+    Stainless Steel (SUS 304) & 0.7 \\
+    \hline
+    Aluminum (Al) & 0.4 \\
+    \hline
+    Copper (Cu) & 0.3 \\
+    \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item What is the effective sensing distance for a stainless steel target?\\
+    \textit{Formula:} Effective distance $=$ Rated distance $\times$ Correction factor.
+    \item What is the effective sensing distance for an aluminum target?
+    \item A conveyor belt carries copper bottle caps that pass 5 mm away from the sensor face. Will the sensor detect them? Show calculation.
+    \item The same factory also has steel cans on the line. At 5 mm distance, will steel cans be detected? Explain.
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} An object is detected only if the distance from the sensor is LESS than the effective sensing distance.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5cm}
+\end{answerspace}
+
+\newpage
+
+% ============================================
+\begin{taskbox}{Activity 4: Design a Complete Bottling Line Sensor System (15 minutes)}
+
+You are an automation engineer at a soft drink bottling factory near Lahore. Design a sensor system for the bottling line. For each step, choose the BEST sensor and explain your choice.
+
+\end{taskbox}
+
+\vspace{8pt}
+
+\textbf{Step 1: Bottle Detection on Conveyor}\\
+Empty glass bottles arrive on a conveyor belt. You need to detect when each bottle reaches the filling station.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[3pt]
+\textbf{Why this sensor and not others?} \vspace{1.8cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Step 2: Fill Level Detection}\\
+After filling, you need to check if each bottle is filled to the correct level (not overfilled, not underfilled).
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[3pt]
+\textbf{Why this sensor and not others?} \vspace{1.8cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Step 3: Liquid Flow Measurement}\\
+You need to measure the total flow of soft drink coming from the mixing tank to the filler. The drink is mostly water (conductive).
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[3pt]
+\textbf{Why this sensor and not others?} \vspace{1.8cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Step 4: Conveyor Speed Monitoring}\\
+You need to monitor the speed of the conveyor motor to make sure it is running at the correct RPM.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[3pt]
+\textbf{Why this sensor and not others?} \vspace{1.8cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Step 5: Weight Check (Quality Control)}\\
+Before packaging, each filled bottle must be weighed. If a bottle is too light (underfilled), it is rejected.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[3pt]
+\textbf{Why this sensor and not others?} \vspace{1.8cm}
+\end{answerspace}
+
+\newpage
+
+% ============================================
+\begin{taskbox}{Activity 5: Master Comparison --- All Sensor Categories (10 minutes)}
+
+Fill in the master table. Use ALL your knowledge from the three worksheets. This is a summary of everything you have learned.
+
+\end{taskbox}
+
+\vspace{8pt}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|p{2.5cm}|p{2.5cm}|p{2.5cm}|p{2cm}|p{2.5cm}|}
+    \hline
+    \textbf{Sensor} & \textbf{Measured Quantity} & \textbf{Working Principle} & \textbf{Output Type} & \textbf{One Real Application} \\
+    \hline
+    Float Switch & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Radar Level & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Orifice Plate & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    EM Flow Meter & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Coriolis & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Inductive Prox.\ & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Photoelectric & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Rotary Encoder & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    Load Cell & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+    MQ Gas Sensor & \rule{2.2cm}{0.5pt} & \rule{2.2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & \rule{2.2cm}{0.5pt} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\vspace{15pt}
+
+% ============================================
+\begin{taskbox}{Activity 6: True or False Quick Check (5 minutes)}
+
+Read each statement and circle \textbf{TRUE} or \textbf{FALSE}. Discuss with your partner.
+
+\begin{enumerate}
+    \item An inductive proximity sensor can detect a plastic bottle on a conveyor belt.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item A photoelectric through-beam sensor has a longer detection range than a diffuse type.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item A rotary encoder with 1000 PPR gives more accurate position readings than one with 100 PPR.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item An MQ-2 gas sensor gives accurate PPM readings immediately when powered on.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item A load cell needs an amplifier (like HX711) because its output voltage is very small (millivolts).\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item A vibration sensor is used for predictive maintenance --- to find problems BEFORE the machine breaks.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.3cm}
+    \item A limit switch does NOT require physical contact with the object to detect it.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+\end{enumerate}
+
+\end{taskbox}
+
+\vfill
+\begin{center}
+\textcolor{iubblue}{\rule{0.4\textwidth}{1pt}}\\[3pt]
+\textcolor{gray}{\scriptsize Grading: Full marks for attempting all activities honestly, regardless of correctness.}
+\end{center}
+
+\end{document}

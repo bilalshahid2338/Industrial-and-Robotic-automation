@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Colors
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+\definecolor{answergreen}{RGB}{0, 128, 0}
+\definecolor{warnred}{RGB}{220, 53, 69}
+
+% Boxes
+\newtcolorbox{sessionbox}[1]{colback=iubblue!8, colframe=iubblue, boxrule=1.5pt, arc=4pt, title={\textbf{#1}}, fonttitle=\bfseries\color{white}, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{answerbox}{colback=answergreen!8, colframe=answergreen!70!black, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{tipbox}{colback=iubgold!12, colframe=iubgold!80!black, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+\newtcolorbox{warningbox}{colback=warnred!8, colframe=warnred, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{warnred}{\textbf{CONFIDENTIAL}}}
+\rhead{\textcolor{warnred}{\textbf{CONFIDENTIAL --- DO NOT DISTRIBUTE}}}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{\textcolor{iubblue}{Instructor Guide \& Answer Keys}}}\\[5pt]
+{\Large Flipped Classroom: Industrial Sensors}\\[3pt]
+{\large Level Sensors $\bullet$ Flow Sensors $\bullet$ Detectors \& Switches}\\[5pt]
+{\large Industrial and Robotic Automation --- BS Robotic Engineering}\\[3pt]
+{\large Dr.\ Muhammad Bilal Shahid --- Spring 2026}\\[8pt]
+\textcolor{warnred}{\textbf{FOR INSTRUCTOR USE ONLY --- DO NOT SHARE WITH STUDENTS}}
+\end{center}
+
+\vspace{10pt}
+
+% ============================================
+\section*{Session Plan Overview}
+
+This flipped classroom module consists of \textbf{3 sessions}, each approximately \textbf{80 minutes}. Students must read the Pre-Class Reading Handout before Session 1.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|l|}
+    \hline
+    \textbf{Session} & \textbf{Topic} & \textbf{Materials} \\
+    \hline
+    1 & Level Sensors & Worksheet 01, Reference Slides \\
+    \hline
+    2 & Flow Sensors & Worksheet 02, Reference Slides \\
+    \hline
+    3 & Detectors, Switches \& Other Sensors & Worksheet 03, Reference Slides \\
+    \hline
+\end{tabular}
+\end{center}
+
+\vspace{10pt}
+
+% ============================================
+\begin{sessionbox}{Session 1: Level Sensors (80 minutes)}
+\begin{tabular}{|c|p{6cm}|p{5cm}|c|}
+    \hline
+    \textbf{Time} & \textbf{Activity} & \textbf{Your Role} & \textbf{Material} \\
+    \hline
+    0--5 min & Cold-call quiz on pre-reading & Point at random students & Question bank \\
+    \hline
+    5--10 min & Activity 1: Matching & Walk around, check answers & Worksheet 01 \\
+    \hline
+    10--20 min & Activity 2: Comparison table & Help struggling pairs & Worksheet 01 \\
+    \hline
+    20--45 min & Activity 3: Numerical problems & Guide calculations, show formulas on projector & Slides + Worksheet \\
+    \hline
+    45--60 min & Activity 4: Scenarios & Facilitate discussion, ask ``why not X?'' & Worksheet 01 \\
+    \hline
+    60--65 min & Activity 5: True/False & Quick whole-class check & Worksheet 01 \\
+    \hline
+    65--80 min & Class discussion: review answers & Walk through key answers publicly & Answer key \\
+    \hline
+\end{tabular}
+\end{sessionbox}
+
+\vspace{10pt}
+
+\begin{sessionbox}{Session 2: Flow Sensors (80 minutes)}
+\begin{tabular}{|c|p{6cm}|p{5cm}|c|}
+    \hline
+    \textbf{Time} & \textbf{Activity} & \textbf{Your Role} & \textbf{Material} \\
+    \hline
+    0--5 min & Cold-call quiz on flow sensors & Point at random students & Question bank \\
+    \hline
+    5--10 min & Activity 1: Matching & Walk around, check answers & Worksheet 02 \\
+    \hline
+    10--20 min & Activity 2: Comparison table & Help struggling pairs & Worksheet 02 \\
+    \hline
+    20--45 min & Activity 3: Numerical problems & Guide calculations, project formulas & Slides + Worksheet \\
+    \hline
+    45--60 min & Activity 4: Scenarios & Ask ``what about X?'' & Worksheet 02 \\
+    \hline
+    60--65 min & Activity 5: True/False & Quick check & Worksheet 02 \\
+    \hline
+    65--80 min & Class discussion: review answers & Correct mistakes publicly & Answer key \\
+    \hline
+\end{tabular}
+\end{sessionbox}
+
+\vspace{10pt}
+
+\begin{sessionbox}{Session 3: Detectors, Switches \& Other Sensors (80 minutes)}
+\begin{tabular}{|c|p{6cm}|p{5cm}|c|}
+    \hline
+    \textbf{Time} & \textbf{Activity} & \textbf{Your Role} & \textbf{Material} \\
+    \hline
+    0--5 min & Cold-call quiz on detectors & Point at random students & Question bank \\
+    \hline
+    5--10 min & Activity 1: Matching & Walk around, check & Worksheet 03 \\
+    \hline
+    10--20 min & Activity 2: Proximity comparison & Help pairs & Worksheet 03 \\
+    \hline
+    20--40 min & Activity 3: Numerical problems & Guide calculations & Slides + Worksheet \\
+    \hline
+    40--55 min & Activity 4: Bottling line design & Facilitate, challenge choices & Worksheet 03 \\
+    \hline
+    55--65 min & Activity 5: Master table & Encourage & Worksheet 03 \\
+    \hline
+    65--70 min & Activity 6: True/False & Quick check & Worksheet 03 \\
+    \hline
+    70--80 min & Final review and wrap-up & Celebrate good answers & Answer key \\
+    \hline
+\end{tabular}
+\end{sessionbox}
+
+\vspace{15pt}
+
+% ============================================
+\section*{Cold-Call Question Bank}
+
+Use these to check pre-reading at the start of each session. Point at a random student and ask. Do not allow them to read from the handout.
+
+\begin{tipbox}
+\textbf{Session 1 --- Level Sensors:}
+\begin{enumerate}[nosep]
+    \item Name a level sensor that works like a toilet flush ball. (\textbf{Float Switch})
+    \item Which level sensor can sense through the wall of a container without touching the liquid? (\textbf{Capacitive})
+    \item What formula do we use for ultrasonic level measurement? (\textbf{Distance $= vt/2$})
+    \item Why is radar better than ultrasonic in extreme conditions? (\textbf{Microwaves not affected by dust, steam, temperature})
+    \item What physical quantity does a hydrostatic sensor actually measure? (\textbf{Pressure})
+    \item Can a conductive level sensor measure the level of petrol? Why or why not? (\textbf{No --- petrol does not conduct electricity})
+    \item What is the dielectric constant of water? (\textbf{About 80})
+    \item What is the speed of sound in air? (\textbf{343 m/s})
+\end{enumerate}
+\end{tipbox}
+
+\begin{tipbox}
+\textbf{Session 2 --- Flow Sensors:}
+\begin{enumerate}[nosep]
+    \item What principle does an orifice plate use? (\textbf{Bernoulli --- pressure drops when speed increases})
+    \item What is the sensor constant $K$ for the YF-S201? (\textbf{7.5})
+    \item Name a flow sensor that uses Faraday's Law. (\textbf{Electromagnetic flow meter})
+    \item Can an EM flow meter measure oil flow? Why? (\textbf{No --- oil is non-conductive})
+    \item What is the difference between transit-time and Doppler ultrasonic sensors? (\textbf{Transit-time needs clean fluid; Doppler needs particles})
+    \item Which flow meter measures mass flow directly? (\textbf{Coriolis})
+    \item Can a transit-time sensor be installed without cutting the pipe? (\textbf{Yes --- clamp-on})
+    \item What is volumetric flow rate vs mass flow rate? (\textbf{Volume/time vs mass/time})
+\end{enumerate}
+\end{tipbox}
+
+\begin{tipbox}
+\textbf{Session 3 --- Detectors \& Other Sensors:}
+\begin{enumerate}[nosep]
+    \item Can an inductive proximity sensor detect a plastic bottle? (\textbf{No --- only metal})
+    \item Name the three types of photoelectric sensors. (\textbf{Through-beam, retro-reflective, diffuse})
+    \item What does PPR stand for in a rotary encoder? (\textbf{Pulses Per Revolution})
+    \item Name the amplifier module used with load cells for Arduino/ESP32. (\textbf{HX711})
+    \item What gas does the MQ-2 sensor detect? (\textbf{LPG, methane, smoke})
+    \item Why does a gas sensor need warm-up time? (\textbf{The metal oxide needs to reach operating temperature})
+    \item What is predictive maintenance? (\textbf{Finding problems BEFORE the machine breaks down})
+    \item A limit switch requires physical \_\_\_\_\_ with the object. (\textbf{Contact})
+\end{enumerate}
+\end{tipbox}
+
+\vspace{10pt}
+
+\begin{warningbox}
+\textbf{Emergency Fallback Plan:} If most students have clearly NOT read the pre-reading handout, do NOT proceed with worksheets. Instead:
+\begin{enumerate}[nosep]
+    \item Spend 15 minutes doing a quick oral summary of the key concepts (use Reference Slides).
+    \item Then proceed with the worksheets but allow students to use the handout as an open reference.
+    \item Mark this class as ``partial compliance'' and address it in the next session.
+\end{enumerate}
+\end{warningbox}
+
+\newpage
+
+% ============================================
+\section*{Answer Keys}
+
+% ============================================
+\subsection*{Worksheet 01: Level Sensors}
+
+\textbf{Activity 1 --- Matching:}
+\begin{answerbox}
+(a) $\rightarrow$ (iii) Float Switch $\rightarrow$ Buoyant ball rises with liquid\\
+(b) $\rightarrow$ (vi) Capacitive $\rightarrow$ Dielectric constant change\\
+(c) $\rightarrow$ (ii) Ultrasonic $\rightarrow$ Sound pulse echo time\\
+(d) $\rightarrow$ (v) Radar $\rightarrow$ Microwave pulse echo time\\
+(e) $\rightarrow$ (i) Hydrostatic $\rightarrow$ Pressure at the bottom\\
+(f) $\rightarrow$ (iv) Conductive $\rightarrow$ Current flows through liquid
+\end{answerbox}
+
+\textbf{Activity 2 --- Comparison Table:}
+\begin{answerbox}
+\small
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Contact?} & \textbf{Best For} \\
+    \hline
+    Float Switch & Buoyancy & \textbf{ON/OFF (digital)} & Yes & Simple water tanks \\
+    \hline
+    Capacitive & \textbf{Dielectric change} & Analog/Digital & \textbf{Yes or No} & \textbf{Chemicals, powders} \\
+    \hline
+    Ultrasonic & \textbf{Sound echo time} & 4--20 mA & No & \textbf{Clean liquids, water} \\
+    \hline
+    Radar & Microwave echo & \textbf{4--20 mA} & \textbf{No} & Extreme conditions \\
+    \hline
+    Hydrostatic & $\boldsymbol{P = \rho g h}$ & \textbf{4--20 mA} & Yes & \textbf{Any liquid} \\
+    \hline
+    Conductive & Electrical path & ON/OFF & \textbf{Yes} & \textbf{Conductive liquids (boilers)} \\
+    \hline
+\end{tabular}
+\end{answerbox}
+
+\textbf{Activity 3 --- Numerical Problems:}
+
+\begin{answerbox}
+\textbf{Problem 1 (Ultrasonic Level):}\\
+(a) Distance $= \frac{343 \times 0.018}{2} = \frac{6.174}{2} = \mathbf{3.087}$ \textbf{m}\\
+(b) Water level $= 6 - 3.087 = \mathbf{2.913}$ \textbf{m}\\
+(c) Volume $= \pi r^2 h = \pi \times 1^2 \times 2.913 = 3.14159 \times 2.913 = \mathbf{9.15}$ m$^3$ $= \mathbf{9{,}150}$ \textbf{liters}
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 2 (Radar Level):}\\
+(a) Distance $= \frac{3 \times 10^8 \times 50 \times 10^{-9}}{2} = \frac{15}{2} = \mathbf{7.5}$ \textbf{m}\\
+(b) Liquid level $= 10 - 7.5 = \mathbf{2.5}$ \textbf{m}\\
+(c) Minimum required = 3 m. Current level = 2.5 m. \textbf{NOT safe} --- level is below minimum!\\
+(d) Why radar? (1) Tank is \textbf{pressurized} --- ultrasonic does not work well under pressure. (2) Chemical vapors/steam would absorb ultrasonic waves, but radar microwaves pass through.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 3 (Hydrostatic Level):}\\
+(a) $h = \frac{23{,}544}{1{,}400 \times 9.81} = \frac{23{,}544}{13{,}734} = \mathbf{1.714}$ \textbf{m}\\
+(b) Percentage $= \frac{1.714}{3} \times 100 = \mathbf{57.1\%}$\\
+(c) Water: $h = \frac{23{,}544}{1{,}000 \times 9.81} = \frac{23{,}544}{9{,}810} = \mathbf{2.4}$ \textbf{m}\\
+(d) Explanation: Molasses is \textbf{heavier} (denser) than water. So the same pressure is produced by a \textbf{shorter column} of molasses. Water is lighter, so the same pressure needs a \textbf{taller column}.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 4 (Capacitive Level):}\\
+(a) $C_{empty} = 8.854 \times 10^{-12} \times 1 \times \frac{0.02}{0.005} = 8.854 \times 10^{-12} \times 4 = \mathbf{3.54 \times 10^{-11}}$ \textbf{F} $= \mathbf{35.4}$ \textbf{pF}\\
+(b) $C_{full} = 8.854 \times 10^{-12} \times 80 \times 4 = \mathbf{2.83 \times 10^{-9}}$ \textbf{F} $= \mathbf{2{,}834}$ \textbf{pF}\\
+(c) Ratio $= 80/1 = \mathbf{80}$ times larger\\
+(d) Because the change is so huge (80$\times$!), the sensor can easily detect the presence of water. Even small amounts of water cause a measurable change.
+\end{answerbox}
+
+\textbf{Activity 4 --- Scenarios:}
+\begin{answerbox}
+\textbf{Scenario 1 (WASA reservoir):} \textbf{Ultrasonic level sensor}. (1) Non-contact --- no maintenance needed in a large open reservoir. (2) Clean water is ideal for ultrasonic (no foam). Also acceptable: Hydrostatic.\\[5pt]
+\textbf{Scenario 2 (Textile boiler):} \textbf{Conductive level sensor} or \textbf{radar}. Conductive: (1) Boiler water is very conductive. (2) Simple, reliable, proven technology for boilers. Radar: (1) Works at high temperature and pressure. (2) Non-contact.\\[5pt]
+\textbf{Scenario 3 (IV bottle):} \textbf{Capacitive level sensor}. (1) Can sense through glass without touching the medicine. (2) Maintains sterility. No contact with liquid.\\[5pt]
+\textbf{Scenario 4 (Cement silo):} \textbf{Radar level sensor}. (1) Works in extremely dusty environments. (2) Non-contact --- powder cannot damage it. Ultrasonic would fail because dust absorbs sound waves.
+\end{answerbox}
+
+\textbf{Activity 5 --- True/False:}
+\begin{answerbox}
+1. FALSE (Float switch gives ON/OFF only, not continuous percentage)\\
+2. FALSE (Foam absorbs/scatters sound, causing wrong readings)\\
+3. TRUE (Microwaves unaffected by dust, heat, pressure)\\
+4. FALSE (Petrol is non-conductive --- conductive sensor will not work)\\
+5. TRUE ($P = \rho g h$ --- pressure depends on density $\rho$)\\
+6. FALSE (Capacitive can sense THROUGH the container wall without contact)
+\end{answerbox}
+
+\newpage
+% ============================================
+\subsection*{Worksheet 02: Flow Sensors}
+
+\textbf{Activity 1 --- Matching:}
+\begin{answerbox}
+(a) $\rightarrow$ (iii) Orifice Plate $\rightarrow$ Natural gas pipeline\\
+(b) $\rightarrow$ (iv) YF-S201 $\rightarrow$ Small RO plant with Arduino\\
+(c) $\rightarrow$ (v) EM Flow Meter $\rightarrow$ Sugar cane juice (conductive)\\
+(d) $\rightarrow$ (ii) Doppler $\rightarrow$ Sewage (dirty water with particles)\\
+(e) $\rightarrow$ (i) Coriolis $\rightarrow$ LPG mass measurement\\
+(f) $\rightarrow$ (vi) Vortex $\rightarrow$ Steam flow in textile factory
+\end{answerbox}
+
+\textbf{Activity 2 --- Comparison Table:}
+\begin{answerbox}
+\small
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Moving?} & \textbf{Key Limitation} \\
+    \hline
+    Orifice & Bernoulli & 4--20 mA & \textbf{No} & \textbf{Permanent pressure loss} \\
+    \hline
+    Turbine & \textbf{Spinning blades} & Pulses & Yes & \textbf{Clogs with dirty fluid} \\
+    \hline
+    EM Flow & \textbf{Faraday's law} & \textbf{4--20 mA} & No & Only conductive liquids \\
+    \hline
+    Transit-Time & Time difference & 4--20 mA & \textbf{No} & \textbf{Needs clean fluid} \\
+    \hline
+    Doppler & \textbf{Freq. shift} & 4--20 mA & No & \textbf{Needs particles in fluid} \\
+    \hline
+    Vortex & Vortex shedding & \textbf{4--20 mA / pulse} & No & \textbf{Min. flow needed} \\
+    \hline
+    Coriolis & \textbf{Mass twisting} & 4--20 mA & No & \textbf{Very expensive, heavy} \\
+    \hline
+\end{tabular}
+\end{answerbox}
+
+\textbf{Activity 3 --- Numerical Problems:}
+
+\begin{answerbox}
+\textbf{Problem 1 (YF-S201):}\\
+(a) $Q = f/K = 90/7.5 = \mathbf{12.0}$ \textbf{L/min}\\
+(b) Volume per pulse $= 1000/K = 1000/7.5/60 \approx$ ... Better approach: $Q = 12$ L/min = $12000$ mL/min. Pulses/min = $90 \times 60 = 5400$. Volume/pulse = $12000/5400 = \mathbf{2.22}$ \textbf{mL/pulse}\\
+(c) Total volume in 10 min $= 12 \times 10 = \mathbf{120}$ \textbf{liters}\\
+(d) $12$ L/min $\times 60 = 720$ L/hr. Expected = 50 L/hr. Current = 720 L/hr. \textbf{Not consistent} --- the flow is much higher than expected. The sensor might be measuring raw water input, not the pure RO output.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 2 (Orifice Plate):}\\
+(a) $A = \frac{\pi \times (0.05)^2}{4} = \frac{\pi \times 0.0025}{4} = \frac{0.00785}{4} = \mathbf{1.963 \times 10^{-3}}$ \textbf{m$^2$}\\
+(b) $Q = 0.62 \times 1.963 \times 10^{-3} \times \sqrt{\frac{2 \times 800}{0.8}}$\\
+$= 0.62 \times 1.963 \times 10^{-3} \times \sqrt{2000}$\\
+$= 0.62 \times 1.963 \times 10^{-3} \times 44.72$\\
+$= 0.62 \times 0.08781 = \mathbf{0.0544}$ \textbf{m$^3$/s}\\
+(c) $= 0.0544 \times 3600 = \mathbf{196}$ \textbf{m$^3$/hr}\\
+(d) Factory normal = 500 m$^3$/hr. Current = 196 m$^3$/hr. \textbf{Lower than normal} --- perhaps a valve is partially closed or demand is low.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 3 (EM Flow Meter):}\\
+(a) $v = \frac{V}{B \times D} = \frac{0.0036}{0.03 \times 0.2} = \frac{0.0036}{0.006} = \mathbf{0.6}$ \textbf{m/s}\\
+(b) $Q = v \times \frac{\pi D^2}{4} = 0.6 \times \frac{\pi \times 0.04}{4} = 0.6 \times 0.03142 = \mathbf{0.01885}$ \textbf{m$^3$/s}\\
+(c) $Q = 0.01885 \times 60{,}000 = \mathbf{1{,}131}$ \textbf{L/min}\\
+(d) Required = 500 L/min. Current = 1,131 L/min. \textbf{Yes, more than enough.}
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 4 (Doppler Ultrasonic):}\\
+(a) $v = \frac{1200 \times 1450}{2 \times 2 \times 10^6 \times 0.707} = \frac{1{,}740{,}000}{2{,}828{,}000} = \mathbf{0.615}$ \textbf{m/s}\\
+(b) Pipe diameter $D = 0.3$ m. $A = \frac{\pi \times 0.3^2}{4} = \frac{\pi \times 0.09}{4} = 0.0707$ m$^2$\\
+$Q = 0.615 \times 0.0707 = \mathbf{0.0435}$ m$^3$/s $= 0.0435 \times 60{,}000 = \mathbf{2{,}610}$ \textbf{L/min}\\
+(c) \textbf{No}, transit-time cannot work here because sewage water has particles, bubbles, and debris. Transit-time needs clean fluid to work. Doppler specifically NEEDS particles to reflect the ultrasound.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 5 (Coriolis):}\\
+(a) $Q = \frac{\dot{m}}{\rho} = \frac{120}{550} = 0.2182$ m$^3$/min $= 0.2182 \times 1000 = \mathbf{218.2}$ \textbf{L/min}\\
+(b) Rate $= 120$ kg/min $= 2$ kg/s. Time to fill 11.8 kg $= 11.8/2 = \mathbf{5.9}$ \textbf{seconds}\\
+(c) Reasons: (1) \textbf{Coriolis measures MASS directly} --- LPG is sold by weight (kg), not volume. Volume changes with temperature, but mass does not. (2) \textbf{No moving parts} --- safer for flammable LPG gas. Turbine sensors would create sparks which are dangerous.
+\end{answerbox}
+
+\textbf{Activity 4 --- Scenarios:}
+\begin{answerbox}
+\textbf{Scenario 1 (Dairy --- milk):} \textbf{Electromagnetic flow meter}. (1) Milk is conductive. (2) No moving parts, no obstruction --- meets hygiene requirements. Easy to clean (CIP --- Clean In Place).\\[5pt]
+\textbf{Scenario 2 (Buried oil pipeline):} \textbf{Transit-time ultrasonic (clamp-on)}. (1) Can be installed from outside --- no need to cut the pipe. (2) Oil is clean, no particles. Non-invasive.\\[5pt]
+\textbf{Scenario 3 (IUB student project):} \textbf{YF-S201}. (1) Costs less than Rs.\ 300 --- well within budget. (2) Directly connects to ESP32 digital pin. Simple code. (3) Perfect for 1/2 inch pipe.\\[5pt]
+\textbf{Scenario 4 (Power plant steam):} \textbf{Vortex flow meter}. (1) Specifically designed for steam measurement. (2) No moving parts --- can handle high temperatures. Also acceptable: Orifice plate (also works for steam).
+\end{answerbox}
+
+\textbf{Activity 5 --- True/False:}
+\begin{answerbox}
+1. FALSE (EM needs conductive liquid; petrol is non-conductive)\\
+2. FALSE (Doppler needs particles to reflect sound; it works with DIRTY water)\\
+3. TRUE (Clamp-on transit-time --- no pipe cutting needed)\\
+4. FALSE (Orifice plate causes PERMANENT pressure loss --- this is its major disadvantage)\\
+5. TRUE (Coriolis measures mass directly using the twisting/Coriolis effect)\\
+6. TRUE (YF-S201 uses Hall-effect sensor to count turbine blade rotations as magnetic pulses)
+\end{answerbox}
+
+\newpage
+% ============================================
+\subsection*{Worksheet 03: Detectors, Switches \& Other Sensors}
+
+\textbf{Activity 1 --- Matching:}
+\begin{answerbox}
+(a) $\rightarrow$ (iii) Inductive $\rightarrow$ Eddy currents in metal\\
+(b) $\rightarrow$ (vi) Capacitive $\rightarrow$ Electric field change from any object\\
+(c) $\rightarrow$ (i) Photoelectric $\rightarrow$ Light beam blocked/reflected\\
+(d) $\rightarrow$ (ii) Limit Switch $\rightarrow$ Lever physically pushed\\
+(e) $\rightarrow$ (iv) Encoder $\rightarrow$ Disc with slots, pulses counted\\
+(f) $\rightarrow$ (v) MQ Gas $\rightarrow$ Metal oxide resistance changes\\
+(g) $\rightarrow$ (vii) Load Cell $\rightarrow$ Strain gauge resistance from force\\
+(h) $\rightarrow$ (viii) Vibration $\rightarrow$ Piezoelectric crystal voltage
+\end{answerbox}
+
+\textbf{Activity 2 --- Proximity Comparison Table:}
+\begin{answerbox}
+\small
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \textbf{Type} & \textbf{Detects} & \textbf{Range} & \textbf{Output} & \textbf{Best Application} \\
+    \hline
+    Inductive & \textbf{Metal only} & 1--30 mm & NPN/PNP & \textbf{Metal cans, bottle caps} \\
+    \hline
+    Capacitive & Any material & \textbf{1--25 mm} & \textbf{NPN/PNP} & \textbf{Level through container wall} \\
+    \hline
+    Photo (Through) & \textbf{Any object} & \textbf{Up to 30 m} & Digital & \textbf{Counting on conveyor} \\
+    \hline
+    Photo (Diffuse) & Any object & 1--2 m & \textbf{Digital} & \textbf{Short-range detection} \\
+    \hline
+    Limit Switch & \textbf{Physical contact} & 0 mm & NO/NC & \textbf{CNC home position, doors} \\
+    \hline
+\end{tabular}
+\end{answerbox}
+
+\textbf{Activity 3 --- Numerical Problems:}
+
+\begin{answerbox}
+\textbf{Problem 1 (Rotary Encoder):}\\
+(a) Revolutions $= 15{,}000/500 = \mathbf{30}$ revolutions in 2 seconds\\
+(b) RPM $= \frac{30}{2/60} = \frac{30}{0.0333} = \mathbf{900}$ RPM\\
+(c) Distance per revolution $= \pi \times 0.2 = 0.6283$ m.\\
+Rev per second $= 30/2 = 15$ rev/s.\\
+Speed $= 0.6283 \times 15 = \mathbf{9.42}$ \textbf{m/s}
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 2 (Load Cell):}\\
+(a) $V_{fullscale} = 10 \times 0.002 = \mathbf{0.020}$ V $= \mathbf{20}$ \textbf{mV}\\
+(b) $\frac{12}{20} = \frac{\text{Weight}}{50{,}000}$. Weight $= \frac{12 \times 50{,}000}{20} = \mathbf{30{,}000}$ \textbf{kg} (30 tonnes)\\
+(c) Wheat weight $= 30{,}000 - 8{,}000 = \mathbf{22{,}000}$ \textbf{kg} (22 tonnes)\\
+(d) Amplified voltage $= 20 \times 10^{-3} \times 128 = \mathbf{2.56}$ V
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 3 (Gas Sensor):}\\
+(a) $V_{out} = 5 \times \frac{10{,}000}{40{,}000 + 10{,}000} = 5 \times \frac{10{,}000}{50{,}000} = 5 \times 0.2 = \mathbf{1.0}$ \textbf{V}\\
+(b) $V_{out} = 5 \times \frac{10{,}000}{5{,}000 + 10{,}000} = 5 \times \frac{10{,}000}{15{,}000} = 5 \times 0.667 = \mathbf{3.33}$ \textbf{V}\\
+(c) Clean air: ADC $= \frac{1.0}{3.3} \times 4095 = \mathbf{1{,}241}$\\
+LPG detected: ADC $= \frac{3.3}{3.3} \times 4095 = \mathbf{4{,}095}$ (maximum value!)\\
+(d) \textbf{Yes, there is a problem!} The MQ-2 operates with 5V supply, so $V_{out}$ can go above 3.3V (as we saw: 3.33V). ESP32 ADC pins can only handle up to 3.3V. A voltage above 3.3V can \textbf{damage the ESP32}. Solution: Use a voltage divider (e.g., two resistors) to scale down the output to 0--3.3V range.
+\end{answerbox}
+
+\begin{answerbox}
+\textbf{Problem 4 (Inductive Proximity):}\\
+(a) Stainless Steel: $10 \times 0.7 = \mathbf{7}$ \textbf{mm}\\
+(b) Aluminum: $10 \times 0.4 = \mathbf{4}$ \textbf{mm}\\
+(c) Copper effective distance $= 10 \times 0.3 = 3$ mm. Cap is at 5 mm. Since $5 > 3$, \textbf{No, the sensor will NOT detect} the copper caps.\\
+(d) Steel effective distance $= 10 \times 1.0 = 10$ mm. Can is at 5 mm. Since $5 < 10$, \textbf{Yes, the sensor WILL detect} the steel cans.
+\end{answerbox}
+
+\textbf{Activity 4 --- Bottling Line Design:}
+\begin{answerbox}
+\textbf{Step 1 (Bottle detection):} \textbf{Photoelectric sensor (through-beam or retro-reflective).} Glass bottles are transparent, so inductive (metal only) won't work. Photoelectric can detect any object. Fast response for a moving conveyor.\\[5pt]
+\textbf{Step 2 (Fill level):} \textbf{Capacitive proximity sensor.} Can sense liquid level through the glass bottle wall. Non-contact. No contamination. Alternative: Photoelectric (light through bottle changes when filled).\\[5pt]
+\textbf{Step 3 (Liquid flow):} \textbf{Electromagnetic flow meter.} Soft drinks are water-based (conductive). No moving parts, no pressure loss. Hygienic.\\[5pt]
+\textbf{Step 4 (Conveyor speed):} \textbf{Rotary encoder.} Attached to the motor shaft to count RPM precisely. Digital output easy to interface with PLC or ESP32.\\[5pt]
+\textbf{Step 5 (Weight check):} \textbf{Load cell (with HX711 or similar).} Each bottle passes over a weigh station. The load cell measures exact weight. Bottles below threshold are rejected by a pneumatic pusher.
+\end{answerbox}
+
+\textbf{Activity 5 --- Master Table:}
+\begin{answerbox}
+\scriptsize
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    Float Switch & Level & Buoyancy & ON/OFF & Overhead water tanks \\
+    \hline
+    Radar Level & Level & Microwave echo & 4--20 mA & Oil refineries \\
+    \hline
+    Orifice Plate & Flow rate & Bernoulli $\Delta P$ & 4--20 mA & Gas pipelines \\
+    \hline
+    EM Flow Meter & Flow rate & Faraday's law & 4--20 mA & Water treatment (WASA) \\
+    \hline
+    Coriolis & Mass flow & Tube twisting & 4--20 mA & LPG stations \\
+    \hline
+    Inductive Prox. & Metal presence & Eddy currents & NPN/PNP & Conveyor (metal objects) \\
+    \hline
+    Photoelectric & Object presence & Light beam & Digital & Bottle counting \\
+    \hline
+    Rotary Encoder & Speed/position & Optical pulses & Pulse train & Motor RPM measurement \\
+    \hline
+    Load Cell & Weight/force & Strain gauge & mV (analog) & Truck weighbridge \\
+    \hline
+    MQ Gas Sensor & Gas conc. & Metal oxide & Analog voltage & LPG leak detection \\
+    \hline
+\end{tabular}
+\end{answerbox}
+
+\textbf{Activity 6 --- True/False:}
+\begin{answerbox}
+1. FALSE (Inductive detects ONLY metal; plastic is invisible to it)\\
+2. TRUE (Through-beam has separate TX and RX; can cover up to 30 m)\\
+3. TRUE (More PPR = more pulses per revolution = finer position resolution)\\
+4. FALSE (MQ sensors need 2--5 minutes warm-up time; readings are unstable before that)\\
+5. TRUE (Load cell output is only millivolts; HX711 amplifies this to readable levels)\\
+6. TRUE (Vibration sensors detect bearing wear, imbalance, etc. --- problems caught BEFORE failure)\\
+7. FALSE (Limit switch REQUIRES physical contact; that is why it is called a ``contact'' sensor)
+\end{answerbox}
+
+\vspace{15pt}
+
+% ============================================
+\section*{Common Student Misconceptions}
+
+\begin{warningbox}
+\begin{enumerate}[nosep]
+    \item \textbf{``Ultrasonic and radar are the same thing.''} --- No! Ultrasonic uses SOUND waves (343 m/s), radar uses electromagnetic waves (speed of light). Ultrasonic is affected by temperature and dust; radar is not.
+    \item \textbf{``EM flow meter works with any liquid.''} --- No! Only with CONDUCTIVE liquids. Oil, gas, and pure distilled water will NOT work.
+    \item \textbf{``Inductive sensor detects everything.''} --- No! Only METAL. Use capacitive for non-metals.
+    \item \textbf{``Higher PPR encoder is always better.''} --- Not always. Higher PPR needs a faster counter (more processing). For simple speed measurement, 100 PPR is fine.
+    \item \textbf{``MQ sensors give accurate PPM directly.''} --- No! They need calibration curves. Out of the box, they only give relative readings (more gas = higher voltage).
+    \item \textbf{``Transit-time and Doppler ultrasonic sensors are the same.''} --- No! Transit-time needs CLEAN fluid; Doppler needs DIRTY fluid with particles.
+\end{enumerate}
+\end{warningbox}
+
+\vspace{10pt}
+
+% ============================================
+\section*{Tips for Managing Pair Work}
+
+\begin{tipbox}
+\begin{enumerate}[nosep]
+    \item \textbf{Assign pairs randomly.} Do not let friends sit together. Stronger students should be paired with weaker ones.
+    \item \textbf{Walk the room constantly.} Spend no more than 30 seconds at the front. Your job is to circulate.
+    \item \textbf{Ask, don't tell.} When a pair is stuck, do NOT give the answer directly. Ask: ``What formula do you think we need?'' or ``What information is given?''
+    \item \textbf{Public praise.} When a pair gets something right, announce it to the class. ``Group 3 got an excellent answer for Scenario 2!''
+    \item \textbf{Time warnings.} Give 2-minute warnings before each activity ends. ``Two minutes left for Activity 3!''
+    \item \textbf{Collect worksheets.} Always collect at the end. Students who know the worksheet will be collected take it more seriously.
+\end{enumerate}
+\end{tipbox}
+
+\end{document}

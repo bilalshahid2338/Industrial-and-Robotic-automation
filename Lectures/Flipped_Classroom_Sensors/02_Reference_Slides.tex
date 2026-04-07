@@ -1,0 +1,440 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{fontawesome5}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, decorations.pathreplacing}
+
+% IUB Color Scheme
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+\definecolor{warnred}{RGB}{220, 53, 69}
+\definecolor{okgreen}{RGB}{40, 167, 69}
+\definecolor{lightbg}{RGB}{245, 248, 250}
+
+\setbeamercolor{palette primary}{bg=iubblue, fg=white}
+\setbeamercolor{palette secondary}{bg=iubblue!80, fg=white}
+\setbeamercolor{palette tertiary}{bg=iubblue!60, fg=white}
+\setbeamercolor{frametitle}{bg=iubblue, fg=white}
+\setbeamercolor{title}{bg=iubblue, fg=white}
+\setbeamercolor{block title}{bg=iubblue, fg=white}
+\setbeamercolor{block body}{bg=iubblue!5}
+\setbeamercolor{block title alerted}{bg=warnred, fg=white}
+\setbeamercolor{block body alerted}{bg=warnred!5}
+\setbeamercolor{block title example}{bg=okgreen, fg=white}
+\setbeamercolor{block body example}{bg=okgreen!5}
+
+\setbeamertemplate{navigation symbols}{}
+
+\title[\textbf{Industrial Sensors}]{\textbf{Industrial Sensors: Quick Reference}}
+\subtitle{Level Sensors \textbullet\ Flow Sensors \textbullet\ Detectors \& Switches}
+\author{Dr.\ Muhammad Bilal Shahid}
+\institute{Industrial and Robotic Automation --- BS Robotic Engineering\\The Islamia University of Bahawalpur}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================
+\begin{frame}{How to Use These Slides}
+\begin{block}{\faInfoCircle\ For the Instructor}
+These slides are a \textbf{quick reference} to project during in-class activities. They are NOT for lecturing. Use them to:
+\begin{itemize}
+    \item Show key formulas when students need them during problem-solving
+    \item Display summary tables during comparison activities
+    \item Show diagrams to clarify student doubts
+    \item Navigate directly to the sensor type students are asking about
+\end{itemize}
+\end{block}
+\begin{alertblock}{\faExclamationTriangle\ Important}
+Students have already read the pre-reading handout. Do NOT read these slides aloud. Walk around the room and help students with their worksheets!
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% PART 1: LEVEL SENSORS
+% ============================================================
+\section{Level Sensors}
+
+\begin{frame}{Level Sensors --- Overview}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \rowcolor{iubblue!15}
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Contact?} & \textbf{Best For} \\
+    \hline
+    Float Switch & Buoyancy & ON/OFF & Yes & Simple tanks \\
+    \hline
+    Capacitive & Dielectric change & Analog/Digital & Yes/No & Chemicals, powders \\
+    \hline
+    Ultrasonic & Sound echo & 4--20 mA & No & Clean liquids \\
+    \hline
+    Radar & Microwave echo & 4--20 mA & No & Extreme conditions \\
+    \hline
+    Hydrostatic & $P = \rho g h$ & 4--20 mA & Yes & Any liquid \\
+    \hline
+    Conductive & Electrical path & ON/OFF & Yes & Conductive liquids \\
+    \hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Ultrasonic Level Sensor --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$\text{Distance to surface} = \frac{v \times t}{2}$$
+where:
+\begin{itemize}
+    \item $v$ = speed of sound in air = \textbf{343 m/s} (at 20°C)
+    \item $t$ = round-trip time (seconds)
+    \item Divide by 2 because sound travels down AND back up
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Quick Example}
+If echo returns in $t = 12$ ms = 0.012 s:\\
+Distance = $\frac{343 \times 0.012}{2} = \textbf{2.058 m}$\\
+If tank is 5 m tall, liquid level = $5 - 2.058 = \textbf{2.942 m}$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Radar Level Sensor --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$\text{Distance to surface} = \frac{c \times t}{2}$$
+where:
+\begin{itemize}
+    \item $c$ = speed of light = $3 \times 10^8$ m/s
+    \item $t$ = round-trip time (seconds) --- very very small!
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Quick Example}
+If radar pulse returns in $t = 30$ ns = $30 \times 10^{-9}$ s:\\
+Distance = $\frac{3 \times 10^8 \times 30 \times 10^{-9}}{2} = \frac{9}{2} = \textbf{4.5 m}$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Hydrostatic Level Sensor --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$P = \rho \times g \times h \quad \Rightarrow \quad h = \frac{P}{\rho \times g}$$
+where:
+\begin{itemize}
+    \item $P$ = pressure at the bottom (Pascals)
+    \item $\rho$ = density of liquid (kg/m$^3$) --- Water: 1000, Oil: $\sim$850
+    \item $g$ = 9.81 m/s$^2$
+    \item $h$ = height of liquid (meters)
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Quick Example}
+Pressure sensor reads $P = 29{,}430$ Pa, liquid is water ($\rho = 1000$):\\
+$h = \frac{29{,}430}{1000 \times 9.81} = \textbf{3.0 m}$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Capacitive Level Sensor --- Key Concept}
+\begin{block}{\faCalculator\ Formula}
+$$C = \varepsilon_0 \times \varepsilon_r \times \frac{A}{d}$$
+where:
+\begin{itemize}
+    \item $C$ = capacitance (Farads)
+    \item $\varepsilon_0$ = $8.854 \times 10^{-12}$ F/m (permittivity of free space)
+    \item $\varepsilon_r$ = dielectric constant of material (Air $\approx 1$, Water $\approx 80$)
+    \item $A$ = plate area, $d$ = distance between plates
+\end{itemize}
+\end{block}
+
+\begin{alertblock}{Why Does This Work?}
+When air ($\varepsilon_r = 1$) is replaced by water ($\varepsilon_r = 80$), the capacitance becomes \textbf{80 times larger!} The sensor easily detects this huge change.
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% PART 2: FLOW SENSORS
+% ============================================================
+\section{Flow Sensors}
+
+\begin{frame}{Flow Sensors --- Overview}
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \rowcolor{iubblue!15}
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Parts?} & \textbf{Best For} \\
+    \hline
+    Orifice Plate & $\Delta P$ (Bernoulli) & 4--20 mA & No & Gas, steam \\
+    \hline
+    Turbine / YF-S201 & Spinning blades & Pulses & Yes & Clean water \\
+    \hline
+    EM Flow Meter & Faraday's law & 4--20 mA & No & Conductive liquids \\
+    \hline
+    Transit-Time US & $\Delta t$ (sound) & 4--20 mA & No & Clean liquids \\
+    \hline
+    Doppler US & $\Delta f$ (sound) & 4--20 mA & No & Dirty liquids \\
+    \hline
+    Vortex & Vortex shedding & 4--20 mA & No & Steam, gas \\
+    \hline
+    Coriolis & Mass twisting & 4--20 mA & No & Mass flow \\
+    \hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Orifice Plate --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$Q = C_d \times A \times \sqrt{\frac{2 \Delta P}{\rho}}$$
+where:
+\begin{itemize}
+    \item $Q$ = volumetric flow rate (m$^3$/s)
+    \item $C_d$ = discharge coefficient ($\approx 0.6$ to $0.65$)
+    \item $A$ = area of orifice hole (m$^2$)
+    \item $\Delta P$ = differential pressure (Pa)
+    \item $\rho$ = fluid density (kg/m$^3$)
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Conversion}
+$1$ m$^3$/s = $60{,}000$ L/min \quad | \quad $1$ m$^3$/hr = $16.67$ L/min
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{YF-S201 Turbine Sensor --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$Q = \frac{f}{K} \quad \text{where } K = 7.5 \text{ for YF-S201}$$
+\begin{itemize}
+    \item $f$ = pulse frequency in Hz (pulses per second)
+    \item $K$ = sensor constant = 7.5 (given by manufacturer)
+    \item $Q$ = flow rate in L/min
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Quick Example}
+If you count 45 pulses in 1 second ($f = 45$ Hz):\\
+$Q = 45/7.5 = \textbf{6.0}$ L/min
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Electromagnetic Flow Meter --- Key Formula}
+\begin{block}{\faCalculator\ Faraday's Law for Flow}
+$$V = B \times D \times v \quad \Rightarrow \quad v = \frac{V}{B \times D}$$
+where:
+\begin{itemize}
+    \item $V$ = induced voltage (Volts)
+    \item $B$ = magnetic field strength (Tesla)
+    \item $D$ = pipe inner diameter (meters)
+    \item $v$ = fluid velocity (m/s)
+\end{itemize}
+Then: $Q = v \times A = v \times \frac{\pi D^2}{4}$ (m$^3$/s)
+\end{block}
+\end{frame}
+
+\begin{frame}{Doppler Ultrasonic --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$v = \frac{\Delta f \times c}{2 \times f_0 \times \cos\theta}$$
+where:
+\begin{itemize}
+    \item $v$ = fluid velocity (m/s)
+    \item $\Delta f$ = measured frequency shift (Hz)
+    \item $c$ = speed of sound in the medium (m/s) --- Water: $\sim$1480 m/s
+    \item $f_0$ = transmitted frequency (Hz)
+    \item $\theta$ = angle of the sensor with the pipe
+\end{itemize}
+\end{block}
+\begin{alertblock}{Remember!}
+$\cos 0° = 1$, \quad $\cos 30° = 0.866$, \quad $\cos 45° = 0.707$, \quad $\cos 60° = 0.5$
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% PART 3: DETECTORS & OTHER SENSORS
+% ============================================================
+\section{Detectors, Switches \& Other Sensors}
+
+\begin{frame}{Proximity Sensors --- Comparison}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|}
+    \hline
+    \rowcolor{iubblue!15}
+    \textbf{Type} & \textbf{Detects} & \textbf{Range} & \textbf{Principle} \\
+    \hline
+    Inductive & Metal only & 1--30 mm & Eddy currents \\
+    \hline
+    Capacitive & Any material & 1--25 mm & Capacitance change \\
+    \hline
+    Photoelectric & Any object & Up to 30 m & Light beam \\
+    \hline
+    Limit Switch & Physical contact & 0 mm (touch) & Mechanical \\
+    \hline
+\end{tabular}
+\end{center}
+
+\vspace{5pt}
+\begin{block}{\faLightbulb\ Selection Rule of Thumb}
+\begin{enumerate}
+    \item Is the target \textbf{metal}? $\rightarrow$ Use \textbf{Inductive} (cheapest, most reliable)
+    \item Is it \textbf{non-metal but close range}? $\rightarrow$ Use \textbf{Capacitive}
+    \item Is it \textbf{far away}? $\rightarrow$ Use \textbf{Photoelectric}
+    \item Need \textbf{100\% certainty of contact}? $\rightarrow$ Use \textbf{Limit Switch}
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Photoelectric Sensor --- Three Types}
+\begin{center}
+\begin{tikzpicture}[scale=0.65, every node/.style={font=\small}]
+    % Through-beam
+    \node[font=\bfseries, iubblue] at (0,4.5) {Through-Beam};
+    \draw[fill=iubblue!20, rounded corners] (-1.5,3) rectangle (-0.5,4);
+    \node at (-1,3.5) {TX};
+    \draw[fill=okgreen!20, rounded corners] (2.5,3) rectangle (3.5,4);
+    \node at (3,3.5) {RX};
+    \draw[->, thick, warnred, dashed] (-0.5,3.5) -- (2.5,3.5);
+    \node[below] at (1,3) {\scriptsize Up to 30 m};
+
+    % Retro-reflective
+    \node[font=\bfseries, iubblue] at (6,4.5) {Retro-Reflective};
+    \draw[fill=iubblue!20, rounded corners] (4.5,3) rectangle (5.8,4);
+    \node at (5.15,3.5) {\scriptsize TX/RX};
+    \draw[fill=iubgold!40, rounded corners] (8.2,3) rectangle (9,4);
+    \node at (8.6,3.5) {\scriptsize Mirror};
+    \draw[->, thick, warnred, dashed] (5.8,3.7) -- (8.2,3.7);
+    \draw[<-, thick, okgreen, dashed] (5.8,3.3) -- (8.2,3.3);
+
+    % Diffuse
+    \node[font=\bfseries, iubblue] at (12,4.5) {Diffuse};
+    \draw[fill=iubblue!20, rounded corners] (10.5,3) rectangle (11.8,4);
+    \node at (11.15,3.5) {\scriptsize TX/RX};
+    \draw[fill=gray!30, rounded corners] (13.5,3) rectangle (14.3,4);
+    \node at (13.9,3.5) {\scriptsize Obj};
+    \draw[->, thick, warnred, dashed] (11.8,3.7) -- (13.5,3.7);
+    \draw[<-, thick, okgreen, dashed] (11.8,3.3) .. controls (12.5,2.5) and (13,2.5) .. (13.5,3.3);
+    \node[below] at (12.5,2.3) {\scriptsize Scatter};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Rotary Encoder --- Key Formula}
+\begin{block}{\faCalculator\ Formula}
+$$\text{RPM} = \frac{\text{Pulse Count}}{\text{PPR} \times \text{Time (min)}}$$
+where:
+\begin{itemize}
+    \item PPR = Pulses Per Revolution (given by manufacturer, e.g., 360, 1000, 2000)
+    \item Time in minutes (if counting for 1 second, Time = 1/60 min)
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Quick Example}
+Encoder with PPR = 360. You count 1800 pulses in 1 second.\\
+RPM $= \frac{1800}{360 \times (1/60)} = \frac{1800}{6} = \textbf{300}$ RPM
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Load Cell --- Key Concept}
+\begin{block}{\faCalculator\ Wheatstone Bridge Output}
+$$V_{out} = V_{excitation} \times \frac{\Delta R}{R} \times \text{Sensitivity}$$
+\begin{itemize}
+    \item Typical sensitivity: \textbf{2 mV/V} at full scale
+    \item For a 10 kg load cell with 5V excitation at full load:\\
+    $V_{out} = 5 \times 0.002 = 0.010$ V = \textbf{10 mV}
+    \item This tiny signal is amplified by HX711 (24-bit ADC)
+\end{itemize}
+\end{block}
+\begin{exampleblock}{\faStar\ Practical Rule}
+With HX711 module on Arduino/ESP32:\\
+\texttt{weight = (raw\_ADC - tare) / calibration\_factor}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Gas Sensor (MQ Series) --- Key Concept}
+\begin{block}{\faCalculator\ Voltage Divider}
+$$V_{out} = V_{cc} \times \frac{R_L}{R_S + R_L}$$
+\begin{itemize}
+    \item $R_S$ = sensor resistance (changes with gas concentration)
+    \item $R_L$ = load resistor (usually 10 k$\Omega$)
+    \item In clean air: $R_S$ is HIGH $\rightarrow$ $V_{out}$ is LOW
+    \item In target gas: $R_S$ drops $\rightarrow$ $V_{out}$ rises
+\end{itemize}
+\end{block}
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Gas} & \textbf{Detection Range} \\
+    \hline
+    MQ-2 & LPG, Smoke & 200--10{,}000 ppm \\
+    MQ-7 & CO & 20--2{,}000 ppm \\
+    MQ-135 & Air quality & 10--1{,}000 ppm \\
+    \hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+% ============================
+\begin{frame}{Master Decision Flowchart}
+\begin{center}
+\begin{tikzpicture}[scale=0.55, every node/.style={font=\scriptsize},
+    decision/.style={diamond, draw, fill=iubgold!20, text width=2cm, align=center, inner sep=1pt},
+    result/.style={rectangle, rounded corners, draw, fill=okgreen!20, text width=2.5cm, align=center, minimum height=0.8cm},
+    arrow/.style={->, >=stealth, thick}]
+
+    \node[decision] (q1) at (0,0) {What to measure?};
+    \node[decision] (q2) at (-5,-3) {Is it a liquid level?};
+    \node[decision] (q3) at (0,-3) {Is it flow?};
+    \node[decision] (q4) at (5,-3) {Detect object or other?};
+
+    \node[decision] (q5) at (-7,-6) {Extreme conditions?};
+    \node[decision] (q6) at (-3,-6) {Conductive liquid?};
+
+    \node[result] (r1) at (-8,-8.5) {Radar};
+    \node[result] (r2) at (-5.5,-8.5) {Ultrasonic / Hydrostatic};
+    \node[result] (r3) at (-3,-8.5) {Conductive};
+    \node[result] (r4) at (-0.5,-8.5) {Capacitive / Float};
+
+    \node[decision] (q7) at (0,-6) {Liquid conductive?};
+    \node[result] (r5) at (-1.5,-8.5) {};
+    \node[result] (r6) at (1.5,-9) {EM Flow};
+    \node[result] (r7) at (-1,-9) {Orifice / Vortex / Turbine};
+
+    \node[decision] (q8) at (5,-6) {Metal target?};
+    \node[result] (r8) at (3.5,-8.5) {Inductive};
+    \node[result] (r9) at (6.5,-8.5) {Capacitive / Photo};
+
+    \draw[arrow] (q1) -- (q2);
+    \draw[arrow] (q1) -- (q3);
+    \draw[arrow] (q1) -- (q4);
+    \draw[arrow] (q2) -- node[left]{Yes}(q5);
+    \draw[arrow] (q2) -- node[right]{No}(q6);
+    \draw[arrow] (q5) -- node[left]{Yes}(r1);
+    \draw[arrow] (q5) -- node[right]{No}(r2);
+    \draw[arrow] (q6) -- node[left]{Yes}(r3);
+    \draw[arrow] (q6) -- node[right]{No}(r4);
+    \draw[arrow] (q3) -- (q7);
+    \draw[arrow] (q7) -- node[left]{No}(r7);
+    \draw[arrow] (q7) -- node[right]{Yes}(r6);
+    \draw[arrow] (q4) -- (q8);
+    \draw[arrow] (q8) -- node[left]{Yes}(r8);
+    \draw[arrow] (q8) -- node[right]{No}(r9);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{}
+\begin{center}
+{\Huge \textcolor{iubblue}{\textbf{Now Start Your Worksheets!}}}\\[15pt]
+{\Large Work in pairs. Discuss with each other.}\\[10pt]
+{\large Ask your instructor if you are stuck.}\\[15pt]
+\faHandsHelping\ \textcolor{mechateal}{\textbf{Full marks for honest attempt, not perfect answers!}}
+\end{center}
+\end{frame}
+
+\end{document}

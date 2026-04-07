@@ -1,0 +1,296 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Colors
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+
+% Boxes
+\newtcolorbox{taskbox}[1]{colback=iubgold!10, colframe=iubgold, boxrule=1.5pt, arc=4pt, title={\textbf{#1}}, fonttitle=\bfseries\color{black}, coltitle=black, colbacktitle=iubgold!30, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{answerspace}{colback=white, colframe=gray!40, boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=10pt, bottom=10pt}
+
+\newtcolorbox{hintbox}{colback=mechateal!8, colframe=mechateal, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{iubblue}{\textbf{Industrial \& Robotic Automation}}}
+\rhead{\textcolor{iubblue}{Worksheet 02: Flow Sensors}}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{\textcolor{iubblue}{Worksheet 02: Flow Sensors}}}\\[5pt]
+{\large Industrial and Robotic Automation --- BS Robotic Engineering}\\[3pt]
+{\large Dr.\ Muhammad Bilal Shahid --- The Islamia University of Bahawalpur}\\[8pt]
+\textbf{Student 1 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Student 2 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Date:} \rule{3cm}{0.5pt} \hspace{1cm} \textbf{Group:} \rule{3cm}{0.5pt}
+\end{center}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 1: Match the Flow Sensor to Its Best Industry Use (5 minutes)}
+
+Draw lines to connect each flow sensor on the left to its best industrial application on the right. Each sensor matches ONE application.
+
+\vspace{10pt}
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{5.5cm} p{0.5cm} p{6.5cm}}
+\textbf{Flow Sensor} & & \textbf{Best Application} \\[8pt]
+(a) Orifice Plate ($\Delta P$) & & (i) Measuring exact mass of LPG at a filling station \\[8pt]
+(b) YF-S201 (Turbine) & & (ii) Measuring sewage flow (dirty water with particles) \\[8pt]
+(c) Electromagnetic (EM) & & (iii) Measuring natural gas flow in a pipeline \\[8pt]
+(d) Doppler Ultrasonic & & (iv) Measuring water flow in a small RO plant (Arduino) \\[8pt]
+(e) Coriolis & & (v) Measuring sugar cane juice at a sugar mill \\[8pt]
+(f) Vortex & & (vi) Measuring steam flow in a textile factory boiler \\
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\textbf{Your answers:} (a) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (b) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (c) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (d) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (e) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (f) $\rightarrow$ \rule{0.8cm}{0.5pt}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 2: Fill in the Comparison Table (10 minutes)}
+
+Complete the missing cells in the table. Use your pre-reading handout if needed.
+
+\vspace{8pt}
+\begin{center}
+\small
+\begin{tabular}{|p{2.5cm}|p{2.3cm}|p{2cm}|p{1.8cm}|p{2.8cm}|}
+    \hline
+    \textbf{Flow Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Moving Parts?} & \textbf{Key Limitation} \\
+    \hline
+    Orifice Plate & Bernoulli ($\Delta P$) & 4--20 mA & \rule{1.5cm}{0.5pt} & \rule{2.5cm}{0.5pt} \\
+    \hline
+    Turbine / YF-S201 & \rule{2cm}{0.5pt} & Pulses (Hz) & Yes & \rule{2.5cm}{0.5pt} \\
+    \hline
+    EM Flow Meter & \rule{2cm}{0.5pt} & \rule{1.8cm}{0.5pt} & No & Only conductive liquids \\
+    \hline
+    Transit-Time US & Time difference & 4--20 mA & \rule{1.5cm}{0.5pt} & \rule{2.5cm}{0.5pt} \\
+    \hline
+    Doppler US & \rule{2cm}{0.5pt} & 4--20 mA & No & \rule{2.5cm}{0.5pt} \\
+    \hline
+    Vortex & Vortex shedding & \rule{1.8cm}{0.5pt} & No & \rule{2.5cm}{0.5pt} \\
+    \hline
+    Coriolis & \rule{2cm}{0.5pt} & 4--20 mA & No & \rule{2.5cm}{0.5pt} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 3: Numerical Problems --- Work in Pairs! (25 minutes)}
+
+Solve the following problems. Show your working clearly. Discuss with your partner before writing.
+
+\end{taskbox}
+
+\vspace{5pt}
+\textbf{Problem 1 (Easy --- YF-S201 Turbine):} A YF-S201 flow sensor is connected to an ESP32 at a small RO water plant. The ESP32 counts \textbf{90 pulses} in 1 second. The sensor constant $K = 7.5$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the flow rate in L/min.\\
+    \textit{Formula:} $Q = f / K$ where $f$ = pulses per second.
+    \item How many milliliters of water pass through the sensor in ONE single pulse?
+    \item If this flow rate continues for 10 minutes, how many liters of water will flow through?
+    \item The RO plant produces 50 liters per hour. Is this sensor's reading consistent with the plant's expected output?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $Q$ in L/min. For (b), think: 1 liter = 1000 mL. For (d), convert your L/min to L/hr and compare.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 2 (Medium --- Orifice Plate):} An orifice plate flow meter is installed in a natural gas pipeline at a factory near Multan. The measurements are: orifice diameter = 50 mm, $\Delta P = 800$ Pa, gas density $\rho = 0.8$ kg/m$^3$, discharge coefficient $C_d = 0.62$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the area of the orifice hole in m$^2$.\\
+    \textit{Formula:} $A = \frac{\pi d^2}{4}$ (convert mm to meters first!)
+    \item Calculate the volumetric flow rate $Q$ in m$^3$/s.\\
+    \textit{Formula:} $Q = C_d \times A \times \sqrt{\frac{2 \Delta P}{\rho}}$
+    \item Convert your answer to m$^3$/hr.
+    \item If the factory uses 500 m$^3$/hr of gas normally, is the current flow higher or lower than normal?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $d = 50$ mm = 0.05 m. $A = \frac{\pi \times (0.05)^2}{4}$. To convert m$^3$/s to m$^3$/hr, multiply by 3600.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 3 (Medium --- EM Flow Meter):} An electromagnetic flow meter is installed on a water pipeline at WASA Bahawalpur. The readings are: magnetic field $B = 0.03$ T, pipe inner diameter $D = 200$ mm, measured voltage $V = 3.6$ mV.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the water velocity using Faraday's law.\\
+    \textit{Formula:} $v = \frac{V}{B \times D}$ (convert mm to meters and mV to Volts!)
+    \item Calculate the volumetric flow rate in m$^3$/s.\\
+    \textit{Formula:} $Q = v \times \frac{\pi D^2}{4}$
+    \item Convert the flow rate to liters per minute (L/min).
+    \item WASA needs to supply at least 500 L/min to a neighborhood. Is the current flow enough?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $D = 200$ mm = 0.2 m. $V = 3.6$ mV = 0.0036 V. To convert m$^3$/s to L/min: multiply by 60{,}000.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 4 (Medium --- Doppler Ultrasonic):} A Doppler ultrasonic sensor is clamped on a sewage pipe at a treatment plant. The sensor settings are: transmitted frequency $f_0 = 2$ MHz, speed of sound in sewage water $c = 1450$ m/s, sensor angle $\theta = 45°$. The measured frequency shift is $\Delta f = 1200$ Hz.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the sewage flow velocity.\\
+    \textit{Formula:} $v = \frac{\Delta f \times c}{2 \times f_0 \times \cos\theta}$
+    \item If the pipe diameter is 300 mm, calculate the volumetric flow rate in m$^3$/s and then in L/min.
+    \item Could a transit-time ultrasonic sensor be used here instead? Why or why not?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $\cos 45° = 0.707$. Convert MHz to Hz: 2 MHz = $2 \times 10^6$ Hz. Think about what makes sewage different from clean water (particles!).
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 5 (Challenge --- Coriolis Mass Flow):} A Coriolis flow meter at an LPG filling station measures the mass flow rate of liquefied gas. The meter reads $\dot{m} = 120$ kg/min. The density of LPG is $\rho = 550$ kg/m$^3$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the volumetric flow rate in L/min.\\
+    \textit{Formula:} $Q = \frac{\dot{m}}{\rho}$ (gives m$^3$/min, then convert to L/min)
+    \item A standard LPG cylinder holds 11.8 kg of gas. How many seconds does it take to fill one cylinder?
+    \item Why do LPG stations prefer Coriolis meters over turbine meters? Give TWO reasons.
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} $1$ m$^3$ = 1000 L. For (b), the mass rate is 120 kg/min = 2 kg/s.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5cm}
+\end{answerspace}
+
+\newpage
+
+% ============================================
+\begin{taskbox}{Activity 4: Industrial Scenario --- Choose the Right Flow Sensor! (15 minutes)}
+
+Read each scenario carefully. Choose the \textbf{best} flow sensor and explain WHY. Give at least TWO reasons.
+
+\end{taskbox}
+
+\vspace{8pt}
+
+\textbf{Scenario 1:} A dairy plant near Sahiwal needs to measure the flow of milk through stainless steel pipes. The milk is conductive but the hygiene rules say the sensor must NOT have any moving parts or obstructions inside the pipe.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 2:} An old oil pipeline is buried underground. The company wants to measure oil flow but CANNOT cut or open the pipe (it is too risky and expensive). The oil is clean (no particles).
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 3:} A student at IUB Robotics Lab wants to measure water flow in a small project using an ESP32 microcontroller. The budget is only Rs.\ 500. The pipe diameter is 1/2 inch.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 4:} A power plant needs to measure the flow of superheated steam (300°C) going to a turbine. No liquid is involved --- only steam.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+% ============================================
+\vspace{15pt}
+\begin{taskbox}{Activity 5: True or False Quick Check (5 minutes)}
+
+Read each statement and circle \textbf{TRUE} or \textbf{FALSE}. Discuss with your partner.
+
+\begin{enumerate}
+    \item An electromagnetic flow meter can measure the flow of petrol (which is non-conductive).\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item A Doppler ultrasonic sensor works best with clean, particle-free water.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item A transit-time ultrasonic flow meter can be clamped on the outside of a pipe without cutting it.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item An orifice plate causes zero pressure loss in the pipeline.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item A Coriolis meter measures mass flow directly, not volumetric flow.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item The YF-S201 sensor uses a Hall-effect magnetic pickup to count turbine blade rotations.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+\end{enumerate}
+
+\end{taskbox}
+
+\vfill
+\begin{center}
+\textcolor{iubblue}{\rule{0.4\textwidth}{1pt}}\\[3pt]
+\textcolor{gray}{\scriptsize Grading: Full marks for attempting all activities honestly, regardless of correctness.}
+\end{center}
+
+\end{document}

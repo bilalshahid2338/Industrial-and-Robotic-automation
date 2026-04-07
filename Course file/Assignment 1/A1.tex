@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+% Heading Section
+\title{\textbf{ISR-0373: Industrial and Robotics
+Automation \\ Assignment No. 1: Process Control and P\&ID}}
+\author{Faculty of Engineering, Department of Telecommunication Engineering \\ The Islamia University of Bahawalpur, Pakistan
+\\ Course Instructor: Dr. Bilal Shahid}
+\date{Semester: Spring 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Part A: Short Questions (15 Marks)}
+\begin{enumerate}[label=\textbf{Q\arabic*:}]
+    \item \textbf{Define Process Control:} Briefly explain why manufacturers utilize process control in industrial environments, citing at least two reasons mentioned in your lecture notes.
+    
+    \item \textbf{Variables Identification:} Distinguish between a \textit{Process Variable}, a \textit{Setpoint}, and a \textit{Manipulated Variable} using a heat exchanger as an example.
+    
+    \item \textbf{Signal Standards:} Compare Pneumatic and Analog electrical signals. Include their standard industry ranges (e.g., 3-15 psig and 4-20 mA) in your answer.
+    
+    \item \textbf{The Control Loop:} List and briefly describe the three fundamental tasks (Measurement, Comparison, Adjustment) required for any control loop to function.
+    
+    \item \textbf{ISA Symbology:} Explain what a single horizontal line, a double horizontal line, and no line represent within an ISA instrument bubble.
+\end{enumerate}
+
+\section*{Part B: Diagram Analysis (10 Marks)}
+\textit{Refer to the P\&ID diagram provided by the instructor (Figure 1) to answer the following:}
+
+\begin{enumerate}[label=\textbf{Q\arabic*:}, resume]
+    \item \textbf{Loop Identification:} Identify how many distinct control loops are present in the diagram. List them by their primary variable (e.g., Flow, Temperature).
+    
+    \item \textbf{Signal Paths:} Describe the types of signals used between the transmitters and the controllers. Are they electrical, pneumatic, or digital? How can you tell from the line symbols?
+    
+    \item \textbf{Location:} Based on the bubble symbols, identify which instruments are \textbf{field-mounted} and which are located in the \textbf{primary control room}.
+    
+    \item \textbf{Functional Analysis:} Locate the Final Control Element (Valve). Explain its role in this specific process—what is it physically adjusting to maintain the setpoint?
+\end{enumerate}
+
+\section*{Part C: P\&ID Construction (5 Marks)}
+\textbf{Scenario:} A storage tank (TK-100) requires a feedback level control loop. 
+\begin{itemize}
+    \item A \textbf{Level Transmitter (LT)} is field-mounted on the tank.
+    \item The signal is sent to a \textbf{Level Indicating Controller (LIC)} in the control room.
+    \item The controller operates a \textbf{Level Control Valve (LCV)} on the outlet pipe.
+\end{itemize}
+
+\textbf{Task:} Draw the P\&ID for the system described above using standard ISA symbols.
+
+\vspace{1cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Tank outline for student to build upon
+    \draw[thick] (0,0) rectangle (2,2);
+    \node at (1,1) {TK-100};
+    \draw[thick] (2,0.5) -- (3.5,0.5); % Outlet pipe
+    \node at (1,-0.5) {\textit{(Incomplete - Draw the loop here)}};
+\end{tikzpicture}
+\end{center}
+
+\section*{Part B: Diagram Analysis (15 Marks)}
+\begin{center}
+    % Replace 'diagram1' with your actual filename
+    \includegraphics[width=0.8\textwidth]{A1.jpg} 
+    \textit{(Insert the P\&ID Diagram Here)}
+\end{center}
+
+\textbf{Examine the diagram above and answer the following:}
+\begin{enumerate}[label=\textbf{Q\arabic*:}, resume]
+    \item \textbf{Loop Identification:} Identify the "Controlled Variable" and the "Manipulated Variable" in this process.
+    \item \textbf{Tag Decoding:} What is the function of the instrument labeled \textbf{TIC}? Where is it physically located according to its bubble symbol?
+    \item \textbf{Line Symbols:} Identify the line types connecting the transmitter to the controller. Does this represent a pipe, an electric wire, or a data link?
+    \item \textbf{Process Logic:} If the temperature exceeds the setpoint, describe the sequence of events (Measurement $\rightarrow$ Comparison $\rightarrow$ Adjustment) that occurs to return the process to steady state.
+\end{enumerate}
+
+\vfill
+\begin{center}
+\textit{End of Assignment}
+\end{center}
+
+\end{document}

@@ -1,0 +1,705 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, decorations.pathreplacing}
+
+% Custom Colors
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+\definecolor{lightbg}{RGB}{245, 248, 250}
+\definecolor{warnred}{RGB}{220, 53, 69}
+
+\titleformat{\section}{\Large\bfseries\color{iubblue}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{mechateal}}{}{0em}{}
+
+\tcbset{colback=iubblue!5!white, colframe=iubblue, fonttitle=\bfseries}
+
+% Custom boxes
+\newtcolorbox{keyidea}[1]{colback=iubgold!10, colframe=iubgold!80!black, boxrule=1.5pt, arc=4pt, title={\faLightbulb\ #1}, fonttitle=\bfseries\color{black}, coltitle=black, colbacktitle=iubgold!30, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{realworld}[1]{colback=mechateal!8, colframe=mechateal, boxrule=1pt, arc=3pt, title={\faIndustry\ #1}, fonttitle=\bfseries\color{white}, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+\newtcolorbox{warningbox}[1]{colback=warnred!8, colframe=warnred, boxrule=1pt, arc=3pt, title={\faExclamationTriangle\ #1}, fonttitle=\bfseries\color{white}, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+\newtcolorbox{summarybox}[1]{colback=iubblue!8, colframe=iubblue, boxrule=1.5pt, arc=4pt, title={#1}, fonttitle=\bfseries\color{white}, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\title{\textbf{\textcolor{iubblue}{Pre-Class Reading:\\Industrial Sensors --- Level, Flow, and Detectors}}}
+\author{Industrial and Robotic Automation --- BS Robotic Engineering\\
+The Islamia University of Bahawalpur\\
+Dr.\ Muhammad Bilal Shahid --- Spring 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textit{Please read this handout carefully before coming to the next class.\\
+You do NOT need to memorize everything. Just try to understand the simple examples.\\
+We will use these ideas to solve problems and do activities in class.}
+\end{center}
+
+\vspace{5pt}
+\begin{tcolorbox}[colback=iubgold!15, colframe=iubgold!80!black, title={\faBook\ How to Use This Handout}]
+\begin{enumerate}[nosep]
+    \item Read slowly. Each sensor is explained in 4--5 lines.
+    \item Pay attention to the ``Real World'' boxes --- they connect sensors to Pakistani industry.
+    \item Look at the ``Key Idea'' boxes --- they have the most important point about each sensor.
+    \item At the end of each section, there is a Summary Table. Try to understand it.
+    \item In class, you will work in pairs to solve problems using this knowledge.
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+% =============================================
+\section{Part 1: Level Sensors}
+% =============================================
+
+Level sensors measure \textbf{how much liquid or solid material is inside a container}. For example: How much water is in a tank? How much wheat grain is in a silo? How much petrol is in your car?
+
+In industry, knowing the level of material is very important. If a tank overflows, it can cause damage, waste, or even a dangerous explosion. If a tank runs empty, a pump can burn out.
+
+\subsection{1. Float Switch}
+
+\begin{keyidea}{Think of Your Toilet Flush!}
+A float switch works exactly like the ball inside your toilet tank. When water rises, the ball (float) rises with it. When the float reaches a certain height, it triggers a switch that stops the water.
+\end{keyidea}
+
+\textbf{How it works:}\\
+A hollow ball (float) sits on the surface of the liquid. As the liquid level goes up, the float goes up. As the liquid level goes down, the float goes down. The float is connected to a simple ON/OFF switch. When the float reaches a set height, the switch turns ON (or OFF).
+
+\textbf{Output:} Digital (ON/OFF --- either HIGH or LOW).
+
+\textbf{Advantages:} Very simple, very cheap, no electronics needed.
+
+\textbf{Limitations:} Only tells you ``full'' or ``empty'' --- it cannot tell you the exact level (like 45\%). Moving parts can get stuck in dirty liquids.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Overhead water tanks in homes (the switch that turns the motor ON/OFF)
+    \item Sugar mills --- to detect if a juice tank is full
+    \item Small water treatment plants
+\end{itemize}
+\end{realworld}
+
+\subsection{2. Capacitive Level Sensor}
+
+\begin{keyidea}{It Can Sense Through the Wall!}
+A capacitive sensor can detect the liquid level \textbf{without touching the liquid}. It senses through the wall of the container. This is very useful when the liquid is dangerous or dirty.
+\end{keyidea}
+
+\textbf{How it works:}\\
+Remember from physics: a capacitor stores charge between two plates, and the amount of charge depends on the material between the plates (called the \textbf{dielectric}). Air has a dielectric constant of about 1. Water has about 80. So when water replaces air between the sensor plates, the capacitance changes a LOT. The sensor measures this change and tells us if liquid is present or not.
+
+\textbf{Output:} Can be digital (point level --- full/empty) or analog (continuous level).
+
+\textbf{Advantages:} No moving parts. Can sense through plastic or glass walls. Works with liquids, powders, and granules.
+
+\textbf{Limitations:} The material being measured must have a different dielectric constant than air. Sticky materials can give false readings.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Chemical plants --- measuring acid levels without touching the acid
+    \item Food industry --- detecting milk level through a stainless steel tank
+    \item Pharmaceutical factories --- measuring powder levels in hoppers
+\end{itemize}
+\end{realworld}
+
+\subsection{3. Ultrasonic Level Sensor}
+
+\begin{keyidea}{Echo! Echo! Echo!}
+An ultrasonic sensor works like shouting into a well and listening for the echo. The sensor sends a sound pulse down towards the liquid surface. The sound bounces back. By measuring how long it took, we can calculate the distance to the surface.
+\end{keyidea}
+
+\textbf{How it works:}\\
+The sensor sends an ultrasonic sound pulse (humans cannot hear it) towards the liquid surface. The pulse hits the surface and bounces back (echo). The sensor measures the time between sending and receiving. Using the formula:
+
+$$\text{Distance} = \frac{\text{Speed of Sound} \times \text{Time}}{2}$$
+
+We divide by 2 because the sound travels DOWN and then back UP (double the distance).
+
+The speed of sound in air is approximately \textbf{343 m/s} at room temperature.
+
+\textbf{Output:} Analog (4--20 mA) or digital.
+
+\textbf{Advantages:} Non-contact (does not touch the liquid). No moving parts. Good for clean liquids.
+
+\textbf{Limitations:} Does not work well with foam on the surface. Temperature changes affect the speed of sound. Dust and vapors can absorb the sound.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Water reservoirs --- measuring water level in large tanks
+    \item Sewage treatment plants
+    \item Grain silos --- measuring the height of wheat or rice
+\end{itemize}
+\end{realworld}
+
+\subsection{4. Radar Level Sensor}
+
+\begin{keyidea}{The Boss of Level Sensors!}
+Radar works like ultrasonic, but instead of sound, it uses \textbf{electromagnetic waves (microwaves)}. Microwaves are not affected by temperature, dust, vapor, or pressure. That is why radar sensors are used in the toughest industrial conditions.
+\end{keyidea}
+
+\textbf{How it works:}\\
+Same principle as ultrasonic --- send a pulse, wait for the echo, calculate the time. But this time the pulse is a microwave (travels at the speed of light = $3 \times 10^8$ m/s). The formula is still:
+
+$$\text{Distance} = \frac{c \times t}{2}$$
+
+where $c$ is the speed of light and $t$ is the round-trip time.
+
+\textbf{Output:} Analog (4--20 mA) or digital (HART protocol).
+
+\textbf{Advantages:} Works in extreme heat, dust, steam, high pressure. Very accurate. Non-contact.
+
+\textbf{Limitations:} Expensive. Some liquids with very low dielectric constant (like some oils) give weak reflections.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Oil refineries in Karachi --- measuring crude oil level in pressurized tanks
+    \item Cement factories --- measuring powder level in dusty silos
+    \item Fertilizer plants --- measuring urea slurry with steam above it
+\end{itemize}
+\end{realworld}
+
+\subsection{5. Hydrostatic Pressure Level Sensor}
+
+\begin{keyidea}{Heavier Liquid = More Pressure at the Bottom!}
+If you have ever dived into a swimming pool, you know that the deeper you go, the more pressure you feel on your ears. A hydrostatic sensor sits at the bottom of the tank and measures this pressure. More pressure means more liquid above.
+\end{keyidea}
+
+\textbf{How it works:}\\
+The pressure at the bottom of a tank depends on the height of the liquid:
+
+$$P = \rho \times g \times h$$
+
+where $\rho$ is the density of the liquid (kg/m$^3$), $g = 9.81$ m/s$^2$ (gravity), and $h$ is the height of the liquid (m). The sensor is a pressure transducer mounted at the bottom. It reads the pressure and we calculate the level.
+
+\textbf{Output:} Analog (4--20 mA), proportional to level.
+
+\textbf{Advantages:} Simple principle. Works with any liquid. Very reliable.
+
+\textbf{Limitations:} Must know the density of the liquid. If the liquid changes (e.g., temperature changes the density), the reading will be wrong.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Water supply systems --- measuring water level in underground tanks
+    \item Sugar mills --- molasses storage tanks
+    \item Dairy plants --- milk storage tanks
+\end{itemize}
+\end{realworld}
+
+\subsection{6. Conductive Level Sensor}
+
+\begin{keyidea}{Water Conducts Electricity!}
+This is the simplest idea: put two metal rods in a tank. When water (which conducts electricity) touches both rods, current flows between them. When water drops below the rods, current stops. Simple!
+\end{keyidea}
+
+\textbf{How it works:}\\
+Two (or more) stainless steel electrode rods are placed at different heights inside the tank. When the conductive liquid (water, acid, milk) reaches a rod, it completes the electrical circuit between that rod and a reference rod. A relay or PLC detects this and knows the level has reached that point.
+
+\textbf{Output:} Digital (ON/OFF for each rod).
+
+\textbf{Advantages:} Very cheap. No moving parts. Very reliable for conductive liquids.
+
+\textbf{Limitations:} ONLY works with conductive liquids (NOT for oil or petrol). Rods can corrode over time.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Boiler water level control (very common in textile factories)
+    \item Cooling tower water level monitoring
+    \item Acid storage tanks in chemical plants
+\end{itemize}
+\end{realworld}
+
+\vspace{10pt}
+\begin{summarybox}{Summary Table: Level Sensors}
+\small
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Contact?} & \textbf{Best For} \\
+    \hline
+    Float Switch & Buoyancy & Digital ON/OFF & Yes & Simple tanks \\
+    \hline
+    Capacitive & Dielectric change & Analog/Digital & Yes/No & Chemicals, powders \\
+    \hline
+    Ultrasonic & Echo time (sound) & Analog (4--20 mA) & No & Clean liquids, water \\
+    \hline
+    Radar & Echo time (microwave) & Analog (4--20 mA) & No & Extreme conditions \\
+    \hline
+    Hydrostatic & $P = \rho g h$ & Analog (4--20 mA) & Yes & Any liquid \\
+    \hline
+    Conductive & Electrical path & Digital ON/OFF & Yes & Conductive liquids \\
+    \hline
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+\newpage
+% =============================================
+\section{Part 2: Flow Sensors}
+% =============================================
+
+Flow sensors measure \textbf{how much fluid (liquid or gas) is moving through a pipe per unit time}. For example: How many liters of water per minute? How many cubic meters of gas per hour?
+
+Flow measurement is critical in industry. A factory needs to know exactly how much fuel it is using, how much water is flowing, or how much chemical is being added to a process.
+
+\textbf{Two types of flow rate:}
+\begin{itemize}[nosep]
+    \item \textbf{Volumetric flow rate ($Q$):} Volume per time (e.g., liters/min or m$^3$/hr)
+    \item \textbf{Mass flow rate ($\dot{m}$):} Mass per time (e.g., kg/hr). Related to volumetric by: $\dot{m} = \rho \times Q$
+\end{itemize}
+
+\subsection{1. Differential Pressure (Orifice Plate)}
+
+\begin{keyidea}{Pinch a Garden Hose!}
+When you pinch a running garden hose, the water speeds up at the narrow point. The pressure at the narrow point drops. By measuring this pressure difference ($\Delta P$), we can calculate how fast the water is flowing. This is Bernoulli's Principle.
+\end{keyidea}
+
+\textbf{How it works:}\\
+An orifice plate is a metal disc with a hole in the center, placed inside a pipe. The fluid is forced through the smaller hole. The speed increases and the pressure decreases at the orifice. A differential pressure sensor measures $\Delta P$ (difference between pressure before and after the plate). The flow rate is:
+
+$$Q = C_d \times A \times \sqrt{\frac{2 \Delta P}{\rho}}$$
+
+where $C_d$ is the discharge coefficient (typically 0.6--0.65), $A$ is the area of the orifice hole, and $\rho$ is the fluid density.
+
+\textbf{Output:} Analog (4--20 mA from a DP transmitter).
+
+\textbf{Advantages:} No moving parts. Very well-understood technology. Cheap for large pipes.
+
+\textbf{Limitations:} Causes permanent pressure loss (energy waste). The plate can erode with dirty or abrasive fluids.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Natural gas pipelines --- measuring gas flow to homes and factories
+    \item Steam flow measurement in power plants
+    \item Air flow in ventilation systems
+\end{itemize}
+\end{realworld}
+
+\subsection{2. Turbine / Paddle Wheel Flow Meter}
+
+\begin{keyidea}{A Tiny Fan Inside the Pipe!}
+Imagine putting a small fan (turbine) inside a water pipe. When water flows, the fan spins. The faster the water, the faster the fan spins. We count the spins to measure the flow.
+\end{keyidea}
+
+\textbf{How it works:}\\
+A small turbine (rotor with blades) sits inside the pipe. As fluid flows, it pushes the blades and the rotor spins. A magnetic pickup or Hall-effect sensor counts the number of rotations. Each rotation represents a known volume of fluid.
+
+\textbf{Formula:} $Q = \frac{f}{K}$ where $f$ is the pulse frequency (Hz) and $K$ is the sensor constant (pulses per liter).
+
+\textbf{The YF-S201 (popular with Arduino/ESP32):}\\
+This is a cheap turbine flow sensor. Its constant is $K = 7.5$ (meaning 7.5 pulses = 1 liter per minute). Formula: $Q = f / 7.5$ L/min.
+
+\textbf{Advantages:} Simple connection (digital pulses to microcontroller). Cheap for small pipes.
+
+\textbf{Limitations:} Moving parts wear out over time. Cannot be used with dirty or viscous fluids (blades will clog).
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Water flow monitoring in homes and small factories
+    \item Irrigation channels (paddle wheel type)
+    \item Small RO (reverse osmosis) water plants
+\end{itemize}
+\end{realworld}
+
+\subsection{3. Electromagnetic (EM) Flow Meter}
+
+\begin{keyidea}{Faraday's Law --- Moving Conductor in a Magnetic Field!}
+Remember from physics: when a conductor moves through a magnetic field, a voltage is generated across it. In an EM flow meter, the \textbf{conductive liquid itself} is the conductor. The liquid flows through a magnetic field, and a voltage appears across two electrodes. Faster flow = more voltage.
+\end{keyidea}
+
+\textbf{How it works:}\\
+Coils around the pipe create a magnetic field ($B$). As the conductive liquid (water, acid, juice) flows through this field, a small voltage ($V$) is induced across two electrodes:
+
+$$V = B \times D \times v$$
+
+where $B$ is the magnetic field strength (Tesla), $D$ is the pipe diameter (m), and $v$ is the fluid velocity (m/s).
+
+\textbf{Output:} Analog (4--20 mA).
+
+\textbf{Advantages:} No moving parts. No pressure loss. Very accurate. Works with dirty, abrasive, or corrosive liquids.
+
+\textbf{Limitations:} Only works with \textbf{conductive} liquids (NOT for oil, gas, or pure distilled water). The pipe liner must be non-magnetic.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Water treatment plants (WASA) --- measuring treated water flow
+    \item Sugar mills --- measuring cane juice flow
+    \item Chemical dosing systems in fertilizer plants
+\end{itemize}
+\end{realworld}
+
+\subsection{4. Ultrasonic Flow Sensors}
+
+There are TWO types of ultrasonic flow sensors:
+
+\subsubsection{4a. Transit-Time Ultrasonic}
+
+\begin{keyidea}{Swimming With and Against the Current!}
+Imagine two swimmers. One swims with the river current (downstream --- arrives faster). The other swims against the river current (upstream --- arrives slower). By measuring the TIME DIFFERENCE, we can calculate how fast the river is flowing.
+\end{keyidea}
+
+\textbf{How it works:}\\
+Two ultrasonic transducers are placed on opposite sides of the pipe. Transducer A sends a pulse to B (downstream), and B sends a pulse to A (upstream). The downstream pulse arrives faster because it is carried by the flow. The time difference $\Delta t$ is proportional to the flow velocity.
+
+\textbf{Big advantage:} Can be \textbf{clamped on the outside} of the pipe (no need to cut the pipe!).
+
+\textbf{Limitation:} Needs clean fluid with no bubbles or particles.
+
+\subsubsection{4b. Doppler Ultrasonic}
+
+\begin{keyidea}{Ambulance Siren Effect!}
+When an ambulance comes towards you, the siren sounds higher pitched. When it goes away, the pitch drops. This is the Doppler Effect. A Doppler flow sensor sends ultrasonic waves into a fluid with particles (like dirty water). The waves bounce off the moving particles and come back with a changed frequency. The frequency change tells us the velocity.
+\end{keyidea}
+
+\textbf{Formula:} $v = \frac{\Delta f \times c}{2 \times f_0 \times \cos\theta}$
+
+where $\Delta f$ is the frequency shift, $c$ is the speed of sound in the medium, $f_0$ is the original frequency, and $\theta$ is the angle of the sensor.
+
+\textbf{Limitation:} Needs particles or bubbles in the fluid to reflect the sound. Does NOT work with very clean fluids.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Transit-time: Clean water pipelines, oil pipelines (clamp-on, no pipe cutting)
+    \item Doppler: Sewage flow measurement, slurry flow in mining
+\end{itemize}
+\end{realworld}
+
+\subsection{5. Vortex Flow Meter}
+
+\begin{keyidea}{Flag Flapping in the Wind!}
+When wind blows past a flag pole, the flag creates small spinning patterns (vortices) on both sides. The stronger the wind, the faster the vortices form. A vortex flow meter puts a ``bluff body'' (like a small pillar) inside the pipe. The fluid creates vortices, and the sensor counts them.
+\end{keyidea}
+
+\textbf{How it works:}\\
+A bluff body (a non-streamlined obstruction) is placed in the pipe. As fluid flows past it, alternating vortices form on each side (called \textbf{von K\'{a}rm\'{a}n vortex street}). A piezoelectric sensor detects the pressure pulses from these vortices. The frequency of vortex shedding is proportional to the flow velocity.
+
+\textbf{Advantages:} Works with liquids, gases, and steam. No moving parts. Minimal maintenance.
+
+\textbf{Limitations:} Needs a minimum flow velocity to generate vortices. Not good for very low flow rates.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Steam flow measurement in textile factories
+    \item Compressed air monitoring in manufacturing plants
+    \item Natural gas distribution
+\end{itemize}
+\end{realworld}
+
+\subsection{6. Coriolis Flow Meter}
+
+\begin{keyidea}{Measuring Mass Directly!}
+All the other flow meters measure \textbf{volumetric} flow (liters per minute). But sometimes we need \textbf{mass} flow (kg per minute). The Coriolis meter directly measures mass flow using the Coriolis effect --- the same force that makes cyclones spin on Earth!
+\end{keyidea}
+
+\textbf{How it works:}\\
+The fluid flows through a vibrating U-shaped tube. The Coriolis force caused by the flowing mass makes different parts of the tube twist by slightly different amounts. Sensors detect this twisting. Greater mass flow = more twisting.
+
+\textbf{Advantages:} Measures mass flow directly. Very high accuracy. Also measures density and temperature. Works with any fluid.
+
+\textbf{Limitations:} Very expensive. Large and heavy. Not suitable for very large diameter pipes.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Oil refineries --- custody transfer (buying/selling oil by precise mass)
+    \item Chemical plants --- precise chemical dosing
+    \item LPG filling stations --- measuring exact gas mass
+\end{itemize}
+\end{realworld}
+
+\vspace{10pt}
+\begin{summarybox}{Summary Table: Flow Sensors}
+\small
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Output} & \textbf{Moving Parts?} & \textbf{Best For} \\
+    \hline
+    Orifice Plate & $\Delta P$ (Bernoulli) & 4--20 mA & No & Gas, steam, large pipes \\
+    \hline
+    Turbine/YF-S201 & Spinning blades & Pulses (Hz) & Yes & Clean water, small pipes \\
+    \hline
+    EM Flow Meter & Faraday's law & 4--20 mA & No & Conductive liquids \\
+    \hline
+    Transit-Time US & Time difference & 4--20 mA & No & Clean liquids (clamp-on) \\
+    \hline
+    Doppler US & Frequency shift & 4--20 mA & No & Dirty liquids, slurry \\
+    \hline
+    Vortex & Vortex shedding & 4--20 mA/pulse & No & Steam, gas, liquid \\
+    \hline
+    Coriolis & Mass twisting & 4--20 mA & No & High-accuracy mass flow \\
+    \hline
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+\newpage
+% =============================================
+\section{Part 3: Detectors, Switches, and Other Industrial Sensors}
+% =============================================
+
+In a factory, you need more than just level and flow sensors. You also need to detect objects, measure position, check for dangerous gases, weigh materials, and monitor machines. This section covers these important sensors.
+
+\subsection{1. Inductive Proximity Sensor}
+
+\begin{keyidea}{Metal Detector at the Airport!}
+An inductive proximity sensor is like the metal detector at an airport gate. It creates an electromagnetic field. When a metal object comes close, the field is disturbed, and the sensor ``knows'' that metal is nearby --- without touching it!
+\end{keyidea}
+
+\textbf{How it works:}\\
+The sensor has a coil that creates an oscillating electromagnetic field. When a metallic object enters this field, it induces eddy currents in the metal. These eddy currents absorb energy from the coil, reducing the oscillation amplitude. The sensor detects this drop and switches its output.
+
+\textbf{Output:} Digital (ON/OFF) --- typically NPN or PNP type.
+
+\textbf{Sensing distance:} Usually 1--30 mm (depends on the sensor size and the metal type). Ferrous metals (iron, steel) are detected from farther away than non-ferrous metals (aluminum, copper).
+
+\textbf{Advantages:} No contact, no moving parts. Very fast. Works in dirty, dusty, wet environments.
+
+\textbf{Limitations:} ONLY detects \textbf{metal}. Cannot detect plastic, wood, glass, or liquids.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Conveyor belts --- detecting metal cans or bottle caps
+    \item CNC machines --- detecting if the tool holder is in position
+    \item Automatic gates --- detecting the metal gate position
+\end{itemize}
+\end{realworld}
+
+\subsection{2. Capacitive Proximity Sensor}
+
+\begin{keyidea}{Senses Almost Anything!}
+While inductive sensors only detect metal, capacitive sensors can detect almost \textbf{any material} --- metal, plastic, wood, water, powder, grain. They work by sensing the change in capacitance when an object comes near.
+\end{keyidea}
+
+\textbf{How it works:}\\
+The sensor has two conductive plates that form a capacitor. The capacitance depends on the material between or near the plates (the dielectric). When any object comes close, the dielectric changes, and the capacitance changes. The sensor detects this change.
+
+\textbf{Sensing distance:} Usually 1--25 mm. The distance depends on the dielectric constant of the target material.
+
+\textbf{Advantages:} Detects any material (metal, plastic, wood, liquid, powder). Non-contact.
+
+\textbf{Limitations:} Sensitive to moisture and humidity. Sensing distance varies a lot depending on the target material.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Food packaging lines --- detecting if a box is filled or empty (through cardboard)
+    \item Level detection in plastic containers (senses the liquid through the wall)
+    \item Wood processing --- detecting wood pieces on a conveyor
+\end{itemize}
+\end{realworld}
+
+\subsection{3. Photoelectric Sensor}
+
+\begin{keyidea}{A Laser Beam Security System!}
+Imagine the laser beams in spy movies. When the thief crosses the beam, the alarm goes off. A photoelectric sensor works similarly. It uses a light beam (visible or infrared). When an object blocks or reflects this beam, the sensor detects it.
+\end{keyidea}
+
+There are \textbf{three main types}:
+
+\begin{enumerate}
+    \item \textbf{Through-Beam:} The sender and receiver are on opposite sides. An object between them blocks the beam. \textit{Most reliable, longest range (up to 30 meters).}
+    \item \textbf{Retro-Reflective:} The sender and receiver are in one unit. A reflector mirror is on the opposite side. The beam goes to the mirror and returns. An object blocks the returning beam. \textit{Medium range, easier to install.}
+    \item \textbf{Diffuse (Proximity):} Sender and receiver in one unit. The beam hits the object and scatters back. \textit{Short range (1--2 meters), simplest to install.}
+\end{enumerate}
+
+\textbf{Advantages:} Long range. Detects any material. Very fast response.
+
+\textbf{Limitations:} Dust, smoke, or fog can block the beam. Shiny surfaces can cause false readings.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Bottling plants --- counting bottles on a conveyor belt
+    \item Parking barriers --- detecting if a car is under the barrier
+    \item Printing presses --- detecting paper jams
+\end{itemize}
+\end{realworld}
+
+\subsection{4. Limit Switch (Mechanical Contact Switch)}
+
+\begin{keyidea}{The Fridge Door Light!}
+When you open your fridge, the light turns ON because a small button (limit switch) is released. When you close the door, the button is pressed, and the light turns OFF. This is a limit switch --- a simple mechanical sensor that detects physical contact.
+\end{keyidea}
+
+\textbf{How it works:}\\
+A limit switch has a small lever, roller, or plunger. When a moving object physically touches and pushes the actuator, the internal contacts change state (NO $\rightarrow$ Closed, or NC $\rightarrow$ Open). When the object moves away, a spring returns the actuator to its original position.
+
+\textbf{Output:} Digital ON/OFF (has NO --- Normally Open and NC --- Normally Closed contacts).
+
+\textbf{Advantages:} Very simple and reliable. No power supply needed for the switch itself. Inexpensive.
+
+\textbf{Limitations:} Requires physical contact (mechanical wear over time). Slower than electronic sensors.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Elevator doors --- detecting if the door is fully closed before moving
+    \item CNC machines --- home position detection (the machine knows where ``zero'' is)
+    \item Conveyor end-stops --- stopping the belt at the correct position
+\end{itemize}
+\end{realworld}
+
+\subsection{5. Rotary Encoder}
+
+\begin{keyidea}{Counting Wheel Rotations!}
+A rotary encoder is like a speedometer on a bicycle. The wheel has marks on it. As the wheel spins, a sensor counts the marks. The faster the marks pass, the faster the wheel is spinning.
+\end{keyidea}
+
+\textbf{How it works:}\\
+An encoder has a disc with evenly spaced slots or marks (called \textbf{PPR --- Pulses Per Revolution}). A light source shines through the slots onto a detector. As the disc rotates, the light is alternately blocked and passed, creating electrical pulses. By counting pulses, we know the angle, speed, and direction of rotation.
+
+\textbf{Types:}
+\begin{itemize}[nosep]
+    \item \textbf{Incremental:} Counts pulses from a starting point. Needs a home reference.
+    \item \textbf{Absolute:} Every position has a unique code. Knows exact position even after power off.
+\end{itemize}
+
+\textbf{Key formula:} RPM $= \frac{\text{Pulse Count}}{PPR \times \text{Time (minutes)}}$
+
+\textbf{Advantages:} Very accurate position and speed measurement. No contact wear.
+
+\textbf{Limitations:} Incremental encoders lose position after power failure. Absolute encoders are expensive.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Robotic arms --- measuring joint angles
+    \item CNC machines --- tracking spindle position
+    \item Conveyor systems --- measuring belt speed
+    \item Textile machines --- measuring fabric roll length
+\end{itemize}
+\end{realworld}
+
+\subsection{6. Gas Sensors (MQ Series)}
+
+\begin{keyidea}{The Nose of a Factory!}
+Gas sensors are like the electronic nose of a factory. They can smell dangerous gases (like LPG, CO, methane, smoke) that humans might not notice until it is too late.
+\end{keyidea}
+
+\textbf{How it works:}\\
+The MQ series (MQ-2, MQ-3, MQ-7, etc.) uses a \textbf{metal oxide semiconductor} (usually tin dioxide, SnO$_2$). In clean air, the resistance of the sensor is high. When a target gas is present, it reacts with the metal oxide surface, and the resistance drops. We use a voltage divider circuit to convert this resistance change into a voltage that a microcontroller can read.
+
+\textbf{Common MQ sensors:}
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Gas Detected} & \textbf{Use} \\
+    \hline
+    MQ-2 & LPG, Methane, Smoke & Kitchen gas leak, fire alarm \\
+    \hline
+    MQ-3 & Alcohol vapor & Breathalyzer \\
+    \hline
+    MQ-7 & Carbon Monoxide (CO) & Car parking, factory safety \\
+    \hline
+    MQ-135 & Air Quality (NH3, CO2) & Indoor air quality monitoring \\
+    \hline
+\end{tabular}
+\end{center}
+
+\textbf{Advantages:} Cheap. Easy to use with Arduino/ESP32.
+
+\textbf{Limitations:} Not very accurate (good for detection, not precise measurement). Needs a warm-up time. Cross-sensitive to other gases.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item LPG leak detection in homes and restaurants
+    \item Factory safety systems for CO and methane
+    \item Coal mines --- methane detection
+\end{itemize}
+\end{realworld}
+
+\subsection{7. Vibration Sensor (Accelerometer / Piezoelectric)}
+
+\begin{keyidea}{A Doctor's Stethoscope for Machines!}
+Just like a doctor listens to your heartbeat to check your health, a vibration sensor listens to a machine's vibrations to check if it is healthy. A healthy machine vibrates smoothly. A sick machine vibrates with unusual patterns (like a bearing going bad).
+\end{keyidea}
+
+\textbf{How it works:}\\
+A piezoelectric crystal is attached to the machine body. When the machine vibrates, it shakes the crystal, which generates a small voltage proportional to the vibration intensity. This signal is analyzed to detect abnormal vibration patterns.
+
+\textbf{Advantages:} Can detect problems BEFORE the machine breaks down (predictive maintenance). Saves money by avoiding sudden failures.
+
+\textbf{Limitations:} Requires signal analysis software. The raw signal needs expertise to interpret.
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Power plants --- monitoring turbine and generator health
+    \item Textile mills --- monitoring spinning frame bearings
+    \item Cement factories --- monitoring ball mill vibrations
+\end{itemize}
+\end{realworld}
+
+\subsection{8. Load Cell (Force/Weight Sensor)}
+
+\begin{keyidea}{The Brain Inside a Digital Weighing Scale!}
+Every digital weighing scale (in your kitchen, in a shop, or on a truck weighbridge) has a load cell inside. It converts \textbf{weight (force)} into an \textbf{electrical signal}.
+\end{keyidea}
+
+\textbf{How it works:}\\
+A load cell is a metal body with \textbf{strain gauges} bonded to it. When a force (weight) is applied, the metal bends slightly. The strain gauge changes its electrical resistance proportionally. A Wheatstone bridge circuit converts this tiny resistance change into a measurable voltage. An amplifier (like the HX711 module for Arduino/ESP32) amplifies this voltage.
+
+\textbf{Key relationship:} Output voltage is proportional to the applied force.
+
+\textbf{Advantages:} Very accurate. Can measure from grams to tons. Robust and durable.
+
+\textbf{Limitations:} Needs calibration. Temperature affects readings. The analog signal is very small (needs amplification).
+
+\begin{realworld}{Where is it used in Pakistan?}
+\begin{itemize}[nosep]
+    \item Truck weighbridges on highways
+    \item Packaging lines --- checking if each packet weighs correctly
+    \item Flour mills --- measuring grain weight
+    \item Pharmaceutical factories --- precise drug weighing
+\end{itemize}
+\end{realworld}
+
+\vspace{10pt}
+\begin{summarybox}{Summary Table: Detectors, Switches \& Other Sensors}
+\small
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+    \hline
+    \textbf{Sensor} & \textbf{Principle} & \textbf{Detects} & \textbf{Output} \\
+    \hline
+    Inductive Proximity & Eddy currents & Metal only & Digital (NPN/PNP) \\
+    \hline
+    Capacitive Proximity & Capacitance change & Any material & Digital (NPN/PNP) \\
+    \hline
+    Photoelectric & Light beam & Any object & Digital / Analog \\
+    \hline
+    Limit Switch & Mechanical contact & Physical touch & Digital (NO/NC) \\
+    \hline
+    Rotary Encoder & Optical / magnetic pulses & Position, speed & Pulses (A, B channels) \\
+    \hline
+    Gas Sensor (MQ) & Metal oxide resistance & Specific gases & Analog voltage \\
+    \hline
+    Vibration Sensor & Piezoelectric crystal & Vibrations & Analog signal \\
+    \hline
+    Load Cell & Strain gauge & Weight/force & Analog (mV/V) \\
+    \hline
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+\vspace{15pt}
+\begin{tcolorbox}[colback=iubgold!15, colframe=iubgold!80!black, title={\faStar\ What to Bring to Class}]
+\begin{enumerate}[nosep]
+    \item This handout (printed or on your phone)
+    \item A pen and a calculator
+    \item Your brain! We will solve real problems in class using these sensors.
+    \item Be ready to work in pairs --- you will discuss and solve worksheets together.
+\end{enumerate}
+\textbf{Remember:} You will get full marks for honestly attempting all activities, even if your answers are not perfect. The goal is to \textbf{learn by doing}, not to score perfect marks.
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Colors
+\definecolor{iubblue}{RGB}{0, 51, 102}
+\definecolor{iubgold}{RGB}{255, 193, 7}
+\definecolor{mechateal}{RGB}{0, 128, 128}
+
+% Boxes
+\newtcolorbox{taskbox}[1]{colback=iubgold!10, colframe=iubgold, boxrule=1.5pt, arc=4pt, title={\textbf{#1}}, fonttitle=\bfseries\color{black}, coltitle=black, colbacktitle=iubgold!30, left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newtcolorbox{answerspace}{colback=white, colframe=gray!40, boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=10pt, bottom=10pt}
+
+\newtcolorbox{hintbox}{colback=mechateal!8, colframe=mechateal, boxrule=1pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{iubblue}{\textbf{Industrial \& Robotic Automation}}}
+\rhead{\textcolor{iubblue}{Worksheet 01: Level Sensors}}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{\textcolor{iubblue}{Worksheet 01: Level Sensors}}}\\[5pt]
+{\large Industrial and Robotic Automation --- BS Robotic Engineering}\\[3pt]
+{\large Dr.\ Muhammad Bilal Shahid --- The Islamia University of Bahawalpur}\\[8pt]
+\textbf{Student 1 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Student 2 Name:} \rule{4cm}{0.5pt} \hspace{0.5cm} \textbf{Roll No:} \rule{3cm}{0.5pt}\\[3pt]
+\textbf{Date:} \rule{3cm}{0.5pt} \hspace{1cm} \textbf{Group:} \rule{3cm}{0.5pt}
+\end{center}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 1: Match the Level Sensor to Its Principle (5 minutes)}
+
+Draw lines to connect each level sensor on the left to its correct working principle on the right. Each sensor matches ONE principle.
+
+\vspace{10pt}
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{5cm} p{1cm} p{7cm}}
+\textbf{Sensor} & & \textbf{Working Principle} \\[8pt]
+(a) Float Switch & & (i) Measures the pressure at the bottom of the tank \\[8pt]
+(b) Capacitive Level Sensor & & (ii) Sends a sound pulse and measures echo time \\[8pt]
+(c) Ultrasonic Level Sensor & & (iii) A buoyant ball rises with the liquid \\[8pt]
+(d) Radar Level Sensor & & (iv) Current flows when liquid touches two metal rods \\[8pt]
+(e) Hydrostatic Pressure Sensor & & (v) Sends microwave pulse and measures echo time \\[8pt]
+(f) Conductive Level Sensor & & (vi) Measures change in dielectric constant \\
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\textbf{Your answers:} (a) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (b) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (c) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (d) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (e) $\rightarrow$ \rule{0.8cm}{0.5pt} \hspace{0.3cm} (f) $\rightarrow$ \rule{0.8cm}{0.5pt}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 2: Fill in the Comparison Table (10 minutes)}
+
+Complete the missing cells in the table. Use your pre-reading handout if needed.
+
+\vspace{8pt}
+\begin{center}
+\small
+\begin{tabular}{|p{2.5cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.5cm}|}
+    \hline
+    \textbf{Level Sensor} & \textbf{Principle} & \textbf{Output Type} & \textbf{Contact?} & \textbf{Best Application} \\
+    \hline
+    Float Switch & Buoyancy & \rule{2cm}{0.5pt} & Yes & Simple water tanks \\
+    \hline
+    Capacitive & \rule{2cm}{0.5pt} & Analog / Digital & \rule{2cm}{0.5pt} & \rule{2cm}{0.5pt} \\
+    \hline
+    Ultrasonic & \rule{2cm}{0.5pt} & 4--20 mA & No & \rule{2cm}{0.5pt} \\
+    \hline
+    Radar & Microwave echo & \rule{2cm}{0.5pt} & \rule{2cm}{0.5pt} & Extreme conditions \\
+    \hline
+    Hydrostatic & \rule{2cm}{0.5pt} & \rule{2cm}{0.5pt} & Yes & \rule{2cm}{0.5pt} \\
+    \hline
+    Conductive & Electrical path & ON/OFF & \rule{2cm}{0.5pt} & \rule{2cm}{0.5pt} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{taskbox}
+
+\vspace{10pt}
+
+% ============================================
+\begin{taskbox}{Activity 3: Numerical Problems --- Work in Pairs! (25 minutes)}
+
+Solve the following problems. Show your working clearly. Discuss with your partner before writing.
+
+\end{taskbox}
+
+\vspace{5pt}
+\textbf{Problem 1 (Easy --- Ultrasonic Level):} An ultrasonic level sensor is installed at the top of a water tank that is \textbf{6 meters tall}. The sensor sends a sound pulse downward. The echo returns after $t = 18$ ms.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the distance from the sensor to the water surface.\\
+    \textit{Formula:} $\text{Distance} = \frac{v \times t}{2}$, where $v = 343$ m/s.
+    \item What is the actual water level in the tank?\\
+    \textit{Hint:} Water level = Tank height $-$ Distance to surface.
+    \item If the tank diameter is 2 meters, calculate the volume of water in the tank (in liters).
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} Convert ms to seconds: 18 ms = 0.018 s. Volume of cylinder $= \pi r^2 h$. Remember $1$ m$^3$ = 1000 liters.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 2 (Medium --- Radar Level):} A radar level sensor is mounted on top of a pressurized chemical tank at an oil refinery. The tank is \textbf{10 meters tall}. The radar pulse returns after $t = 50$ nanoseconds.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the distance from the sensor to the liquid surface.\\
+    \textit{Formula:} $\text{Distance} = \frac{c \times t}{2}$, where $c = 3 \times 10^8$ m/s.
+    \item What is the liquid level in the tank?
+    \item If the factory needs a minimum level of 3 meters for the pump to work safely, is the current level safe?
+    \item Why did the factory choose radar instead of ultrasonic for this tank? Give TWO reasons.
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} Convert nanoseconds to seconds: 50 ns = $50 \times 10^{-9}$ s. Think about what conditions exist inside a pressurized chemical tank (heat, vapors, pressure).
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 3 (Medium --- Hydrostatic Level):} A hydrostatic pressure sensor is installed at the bottom of a molasses storage tank at a sugar mill near Rahim Yar Khan. The sensor reads a pressure of $P = 23{,}544$ Pa. The density of molasses is $\rho = 1{,}400$ kg/m$^3$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the level of molasses in the tank.\\
+    \textit{Formula:} $h = \frac{P}{\rho \times g}$, where $g = 9.81$ m/s$^2$.
+    \item If the tank is 3 meters tall, what percentage of the tank is full?
+    \item The same sensor is now moved to a water tank. The pressure reading is still 23,544 Pa. What would be the water level? (Water density = 1,000 kg/m$^3$)
+    \item Why is the water level different from the molasses level when the pressure is the same? Explain in simple words.
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} Heavier liquids (higher density) create more pressure for the same height. So the same pressure corresponds to LESS height for heavy liquids and MORE height for light liquids.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\vspace{10pt}
+\textbf{Problem 4 (Challenge --- Capacitive Level):} A capacitive level sensor is used to measure the water level in a rectangular tank. The sensor has two parallel plates, each with area $A = 0.02$ m$^2$, separated by distance $d = 5$ mm. The permittivity of free space $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the capacitance when the tank is empty (plates surrounded by air, $\varepsilon_r = 1$).\\
+    \textit{Formula:} $C = \varepsilon_0 \times \varepsilon_r \times \frac{A}{d}$
+    \item Calculate the capacitance when the tank is full of water ($\varepsilon_r = 80$).
+    \item How many times larger is the full-tank capacitance compared to the empty-tank capacitance?
+    \item Why does this large change make capacitive sensors good for level detection?
+\end{enumerate}
+
+\begin{hintbox}
+\textbf{Hint:} Convert $d$ from mm to meters: 5 mm = 0.005 m. The answer to (c) should be a simple number.
+\end{hintbox}
+
+\begin{answerspace}
+\textbf{Your working:}
+\vspace{5.5cm}
+\end{answerspace}
+
+\newpage
+
+% ============================================
+\begin{taskbox}{Activity 4: Industrial Scenario --- Choose the Right Level Sensor! (15 minutes)}
+
+Read each scenario carefully. Choose the \textbf{best} level sensor for the situation and explain WHY. Write at least TWO reasons for your choice.
+
+\end{taskbox}
+
+\vspace{8pt}
+
+\textbf{Scenario 1:} A water treatment plant (WASA) in Bahawalpur needs to continuously monitor the water level in a large open reservoir (15 meters deep, open to the sky). The water is clean. Budget is moderate.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 2:} A textile factory in Faisalabad uses a boiler that produces high-pressure steam. The boiler water level must be monitored continuously. The water is hot ($>$150°C) and under pressure. An incorrect level reading could cause a boiler explosion.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 3:} A pharmaceutical company needs to detect when an IV medicine bottle is empty. The sensor must NOT touch the medicine (for sterility). The bottle is glass.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+\vspace{8pt}
+
+\textbf{Scenario 4:} A cement factory needs to measure the level of cement powder inside a large silo. The environment is extremely dusty. There is no liquid --- only dry powder.
+
+\begin{answerspace}
+\textbf{Sensor chosen:} \rule{5cm}{0.5pt}\\[5pt]
+\textbf{Reason 1:} \vspace{1.5cm}\\
+\textbf{Reason 2:} \vspace{1.5cm}
+\end{answerspace}
+
+% ============================================
+\vspace{15pt}
+\begin{taskbox}{Activity 5: True or False Quick Check (5 minutes)}
+
+Read each statement and circle \textbf{TRUE} or \textbf{FALSE}. Discuss with your partner before answering.
+
+\begin{enumerate}
+    \item A float switch can tell you the exact level (like 47.3\%) of liquid in a tank.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item Ultrasonic level sensors work perfectly when there is foam on the liquid surface.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item Radar level sensors can work in extreme heat, dust, and high pressure.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item A conductive level sensor can be used to measure the level of petrol in a tank.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item The hydrostatic pressure at the bottom of a tank depends on the density of the liquid.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+    \vspace{0.4cm}
+    \item A capacitive level sensor must always touch the liquid directly to work.\\
+    \hspace*{10cm} \textbf{TRUE \hspace{1cm} FALSE}
+\end{enumerate}
+
+\end{taskbox}
+
+\vfill
+\begin{center}
+\textcolor{iubblue}{\rule{0.4\textwidth}{1pt}}\\[3pt]
+\textcolor{gray}{\scriptsize Grading: Full marks for attempting all activities honestly, regardless of correctness.}
+\end{center}
+
+\end{document}
